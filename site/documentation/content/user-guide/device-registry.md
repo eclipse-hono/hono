@@ -47,9 +47,10 @@ protocol adapters.
 
 ### Authentication
 
-The registry implementations can be configured to require clients of the management API to authenticate using the
-standard HTTP basic authentication mechanism. For more information on how to configure authentication, please refer
-to the registry's corresponding Admin Guide.
+The Mongo DB based registry can be configured to require clients of the management API to authenticate using the
+standard HTTP basic authentication mechanism. The JDBC based registry currently does not provide an authentication
+provider for the management API. Consequently, it fails to start if authentication is required. For more information
+on how to configure authentication, please refer to the registry's corresponding Admin Guide.
 
 ### Managing Tenants
 
