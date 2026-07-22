@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2016, 2023 Contributors to the Eclipse Foundation
+ * Copyright (c) 2016 Contributors to the Eclipse Foundation
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information regarding copyright ownership.
@@ -213,11 +213,15 @@ public abstract class HttpServiceBase<T extends HttpServiceConfigProperties> ext
      * Add authentication handler to the router if needed.
      *
      * @param router The router.
+     * @throws IllegalStateException if authentication is required but no authentication handler has been set.
      */
     protected void addAuthHandler(final Router router) {
         if (authHandler != null) {
             final Route matchAllRoute = router.route();
             matchAllRoute.handler(authHandler);
+        } else if (getConfig().isAuthenticationRequired()) {
+            throw new IllegalStateException(
+                    "authentication is required according to the configuration but no authentication handler has been set");
         }
     }
 
