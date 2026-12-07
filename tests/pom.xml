@@ -93,6 +93,7 @@
     <hono.service-auth.disabled>false</hono.service-auth.disabled>
 
     <hono.infinispan.disabled>false</hono.infinispan.disabled>
+    <hono.infinispan.max-mem>450000000</hono.infinispan.max-mem>
     <hono.redis.disabled>true</hono.redis.disabled>
     <hono.redis.host>hono-redis</hono.redis.host>
     <hono.redis.port>6379</hono.redis.port>
@@ -906,8 +907,8 @@
                       <name>${custom.network.name}</name>
                       <alias>${hono.infinispan.host}</alias>
                     </network>
-                    <memorySwap>320000000</memorySwap>
-                    <memory>320000000</memory>
+                    <memorySwap>${hono.infinispan.max-mem}</memorySwap>
+                    <memory>${hono.infinispan.max-mem}</memory>
                     <log>
                       <prefix>INFINISPAN</prefix>
                       <color>${log.color.hono-services}</color>

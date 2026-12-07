@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.MetricName;
 import org.eclipse.hono.client.kafka.HonoTopic;
 import org.eclipse.hono.client.kafka.producer.CachingKafkaProducerFactory;
@@ -97,8 +98,13 @@ public class KafkaBasedEventSenderIT {
     @BeforeEach
     void initProducer() {
         producerFactory = CachingKafkaProducerFactory.nonSharedFactory(vertx);
+        final var producerConfig = IntegrationTestSupport.getKafkaProducerConfig();
+        // Topic creation can complete before the new topic is visible in producer metadata.
+        producerConfig.setProducerConfig(Map.of(
+                ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, producerConfig.getBootstrapServers(),
+                ProducerConfig.MAX_BLOCK_MS_CONFIG, "5000"));
         KafkaBasedEventSender = new KafkaBasedEventSender(vertx, producerFactory,
-                IntegrationTestSupport.getKafkaProducerConfig(), false, NoopTracerFactory.create());
+                producerConfig, false, NoopTracerFactory.create());
     }
 
     /**
