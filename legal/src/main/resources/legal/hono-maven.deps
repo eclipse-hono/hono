@@ -329,7 +329,6 @@ org.eclipse.microprofile.health:microprofile-health-api:jar:4.0.1
 org.eclipse.microprofile.reactive-streams-operators:microprofile-reactive-streams-operators-api:jar:3.0.1
 org.eclipse.parsson:jakarta.json:jar:1.1.7
 org.eclipse.parsson:parsson:jar:1.1.7
-org.fusesource.jansi:jansi:jar:2.4.0
 org.graalvm.sdk:nativeimage:jar:23.1.2
 org.graalvm.sdk:word:jar:23.1.2
 org.hdrhistogram:HdrHistogram:jar:2.2.2
@@ -358,6 +357,7 @@ org.jetbrains.kotlin:kotlin-stdlib:jar:2.2.10
 org.jetbrains.kotlin:kotlin-stdlib-jdk7:jar:2.2.10
 org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:2.2.10
 org.jgroups:jgroups:jar:5.3.16.Final
+org.jline:jansi:jar:4.2.1
 org.jline:jline:jar:3.29.0
 org.jspecify:jspecify:jar:1.0.0
 org.latencyutils:LatencyUtils:jar:2.0.3
