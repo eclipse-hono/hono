@@ -117,14 +117,8 @@
         <configuration>
           <systemPropertyVariables>
             <redisImageName>${redis-image.name}</redisImageName>
+            <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
           </systemPropertyVariables>
-          <properties>
-            <configurationParameters>
-              junit.jupiter.execution.parallel.enabled = false
-              junit.jupiter.execution.parallel.mode.default = same_thread
-              junit.jupiter.execution.parallel.mode.classes.default = concurrent
-            </configurationParameters>
-          </properties>
         </configuration>
       </plugin>
     </plugins>

@@ -24,10 +24,13 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.parallel.Execution;
+import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
@@ -52,16 +55,26 @@ import io.vertx.redis.client.RedisOptions;
 @Testcontainers(disabledWithoutDocker = true)
 @ExtendWith(VertxExtension.class)
 @Timeout(value = 10, timeUnit = TimeUnit.SECONDS)
+@Execution(ExecutionMode.SAME_THREAD)
 class RedisCacheTest extends RedisTestBase {
 
     private static final Pattern MGET_CALLS = Pattern.compile("cmdstat_mget:calls=(\\d+)");
 
     @SuppressWarnings("resource")
+    private static final GenericContainer<?> REDIS = new GenericContainer<>(DockerImageName.parse(REDIS_IMAGE_NAME))
+            .withExposedPorts(REDIS_PORT);
+
     @BeforeAll
     static void startRedis() {
-        REDIS = new GenericContainer<>(DockerImageName.parse(REDIS_IMAGE_NAME))
-            .withExposedPorts(6379);
         REDIS.start();
+    }
+
+    @AfterAll
+    static void tearDownAll() {
+        if (REDIS != null) {
+            REDIS.stop();
+            REDIS.close();
+        }
     }
 
     @BeforeEach

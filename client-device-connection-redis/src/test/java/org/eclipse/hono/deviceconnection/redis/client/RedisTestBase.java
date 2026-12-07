@@ -15,9 +15,7 @@ package org.eclipse.hono.deviceconnection.redis.client;
 
 import java.util.UUID;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
-import org.testcontainers.containers.GenericContainer;
 
 import io.vertx.redis.client.Redis;
 import io.vertx.redis.client.RedisAPI;
@@ -27,21 +25,12 @@ import io.vertx.redis.client.RedisAPI;
  */
 class RedisTestBase {
 
-    protected static final String REDIS_IMAGE_NAME = System.getProperty("redisImageName", "redis:8-alpine");
-    protected static GenericContainer<?> REDIS;
+    protected static final String REDIS_IMAGE_NAME = System.getProperty("redisImageName", "redis:8.10-alpine");
     protected static final int REDIS_PORT = 6379;
 
     protected Redis redisClient;
     protected RedisAPI api;
     protected RedisCache cache;
-
-    @AfterAll
-    static void tearDownAll() {
-        if (REDIS != null) {
-            REDIS.stop();
-            REDIS.close();
-        }
-    }
 
     @AfterEach
     void tearDown() {

@@ -23,10 +23,13 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.parallel.Execution;
+import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
@@ -52,7 +55,13 @@ import io.vertx.redis.client.Response;
 @Testcontainers(disabledWithoutDocker = true)
 @ExtendWith(VertxExtension.class)
 @Timeout(value = 20, timeUnit = TimeUnit.SECONDS)
+@Execution (ExecutionMode.SAME_THREAD)
 class RedisCacheClusterTest extends RedisTestBase {
+
+    @SuppressWarnings({ "resource", "null" })
+    private static final GenericContainer<?> REDIS = new GenericContainer<>(DockerImageName.parse(REDIS_IMAGE_NAME))
+            .withCommand("redis-server", "--cluster-enabled", "yes", "--appendonly", "no")
+            .withExposedPorts(REDIS_PORT);
 
     /**
      * Starts a Redis cluster.
@@ -61,12 +70,8 @@ class RedisCacheClusterTest extends RedisTestBase {
      *
      * @throws Exception if the cluster cannot be set up.
      */
-    @SuppressWarnings({ "resource", "null" })
     @BeforeAll
     static void setUpCluster() throws Exception {
-        REDIS = new GenericContainer<>(DockerImageName.parse(REDIS_IMAGE_NAME))
-            .withCommand("redis-server", "--cluster-enabled", "yes", "--appendonly", "no")
-            .withExposedPorts(REDIS_PORT);
         REDIS.start();
 
         final String announcedIp = InetAddress.getByName(REDIS.getHost()).getHostAddress();
@@ -80,6 +85,14 @@ class RedisCacheClusterTest extends RedisTestBase {
                 throw new IllegalStateException("Redis cluster did not become ready");
             }
             Thread.sleep(100);
+        }
+    }
+
+    @AfterAll
+    static void tearDownAll() {
+        if (REDIS != null) {
+            REDIS.stop();
+            REDIS.close();
         }
     }
 
