@@ -23,13 +23,11 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testcontainers.containers.GenericContainer;
-import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
 
@@ -54,26 +52,23 @@ import io.vertx.redis.client.Response;
 @Testcontainers(disabledWithoutDocker = true)
 @ExtendWith(VertxExtension.class)
 @Timeout(value = 20, timeUnit = TimeUnit.SECONDS)
-class RedisCacheClusterTest {
-
-    private static final int REDIS_PORT = 6379;
-
-    @Container
-    private static final GenericContainer<?> REDIS = new GenericContainer<>(DockerImageName.parse("redis:8-alpine"))
-            .withCommand("redis-server", "--cluster-enabled", "yes", "--appendonly", "no")
-            .withExposedPorts(REDIS_PORT);
-
-    private Redis redisClient;
-    private RedisAPI api;
-    private RedisCache cache;
+class RedisCacheClusterTest extends RedisTestBase {
 
     /**
+     * Starts a Redis cluster.
+     * <p>
      * Makes the node serve all hash slots and announce the address that it can be reached at from the test.
      *
      * @throws Exception if the cluster cannot be set up.
      */
+    @SuppressWarnings({ "resource", "null" })
     @BeforeAll
     static void setUpCluster() throws Exception {
+        REDIS = new GenericContainer<>(DockerImageName.parse(REDIS_IMAGE_NAME))
+            .withCommand("redis-server", "--cluster-enabled", "yes", "--appendonly", "no")
+            .withExposedPorts(REDIS_PORT);
+        REDIS.start();
+
         final String announcedIp = InetAddress.getByName(REDIS.getHost()).getHostAddress();
         REDIS.execInContainer("redis-cli", "CONFIG", "SET", "cluster-announce-ip", announcedIp);
         REDIS.execInContainer("redis-cli", "CONFIG", "SET", "cluster-announce-port",
@@ -95,11 +90,6 @@ class RedisCacheClusterTest {
                 .setConnectionString("redis://%s:%d".formatted(REDIS.getHost(), REDIS.getMappedPort(REDIS_PORT))));
         api = RedisAPI.api(redisClient);
         cache = RedisCache.from(api);
-    }
-
-    @AfterEach
-    void tearDown() {
-        redisClient.close();
     }
 
     /**

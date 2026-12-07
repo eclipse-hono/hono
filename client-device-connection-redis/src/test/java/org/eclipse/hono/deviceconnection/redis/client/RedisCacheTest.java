@@ -19,18 +19,16 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testcontainers.containers.GenericContainer;
-import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
 
@@ -54,35 +52,26 @@ import io.vertx.redis.client.RedisOptions;
 @Testcontainers(disabledWithoutDocker = true)
 @ExtendWith(VertxExtension.class)
 @Timeout(value = 10, timeUnit = TimeUnit.SECONDS)
-class RedisCacheTest {
-
-    @Container
-    private static final GenericContainer<?> REDIS = new GenericContainer<>(DockerImageName.parse("redis:8-alpine"))
-            .withExposedPorts(6379);
+class RedisCacheTest extends RedisTestBase {
 
     private static final Pattern MGET_CALLS = Pattern.compile("cmdstat_mget:calls=(\\d+)");
 
-    private Redis redisClient;
-    private RedisAPI api;
-    private RedisCache cache;
+    @SuppressWarnings("resource")
+    @BeforeAll
+    static void startRedis() {
+        REDIS = new GenericContainer<>(DockerImageName.parse(REDIS_IMAGE_NAME))
+            .withExposedPorts(6379);
+        REDIS.start();
+    }
 
     @BeforeEach
     void setUp(final Vertx vertx) {
         redisClient = Redis.createClient(vertx, new RedisOptions()
-                .setConnectionString("redis://%s:%d".formatted(REDIS.getHost(), REDIS.getMappedPort(6379)))
+                .setConnectionString("redis://%s:%d".formatted(REDIS.getHost(), REDIS.getMappedPort(REDIS_PORT)))
                 .setMaxPoolSize(1)
                 .setMaxPoolWaiting(32));
         api = RedisAPI.api(redisClient);
         cache = RedisCache.from(api);
-    }
-
-    @AfterEach
-    void tearDown() {
-        redisClient.close();
-    }
-
-    private static String randomKey(final String prefix) {
-        return prefix + "-" + UUID.randomUUID();
     }
 
     /**
