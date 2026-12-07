@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2021, 2026 Contributors to the Eclipse Foundation
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information regarding copyright ownership.
@@ -27,6 +27,7 @@ import java.util.stream.Collectors;
 
 import org.eclipse.californium.core.coap.CoAP;
 import org.eclipse.californium.core.coap.option.MapBasedOptionRegistry;
+import org.eclipse.californium.core.coap.option.OptionRegistry;
 import org.eclipse.californium.core.coap.option.StandardOptionRegistry;
 import org.eclipse.californium.core.config.CoapConfig;
 import org.eclipse.californium.core.network.CoapEndpoint;
@@ -88,6 +89,10 @@ public class ConfigBasedCoapEndpointFactory implements CoapEndpointFactory {
 
     private final CoapAdapterProperties config;
     private final Vertx vertx;
+    /**
+     * The registry of the options that the endpoints understand: the standard options and the time option.
+     */
+    private final OptionRegistry optionRegistry;
 
     private AdvancedPskStore pskStore;
     private NewAdvancedCertificateVerifier certificateVerifier;
@@ -105,21 +110,9 @@ public class ConfigBasedCoapEndpointFactory implements CoapEndpointFactory {
             final CoapAdapterProperties config) {
         this.vertx = Objects.requireNonNull(vertx);
         this.config = Objects.requireNonNull(config);
-        registerTimeOption();
-    }
-
-    /**
-     * Adds the time option to Californium's default option registry, unless it has already been added.
-     * <p>
-     * A factory is created for each adapter verticle instance, and Californium rejects an option
-     * whose number is already registered.
-     */
-    private static synchronized void registerTimeOption() {
-        if (!StandardOptionRegistry.getDefaultOptionRegistry().contains(TimeOption.DEFINITION)) {
-            StandardOptionRegistry.setDefaultOptionRegistry(new MapBasedOptionRegistry(
-                    StandardOptionRegistry.getDefaultOptionRegistry(),
-                    TimeOption.DEFINITION));
-        }
+        this.optionRegistry = new MapBasedOptionRegistry(
+                StandardOptionRegistry.getDefaultOptionRegistry(),
+                TimeOption.DEFINITION);
     }
 
     /**
@@ -315,6 +308,7 @@ public class ConfigBasedCoapEndpointFactory implements CoapEndpointFactory {
                             config.getInsecurePortBindAddress(),
                             port));
                     builder.setObservationStore(observationStore);
+                    builder.setOptionRegistry(optionRegistry);
                     return builder.build();
                 });
     }
@@ -386,6 +380,7 @@ public class ConfigBasedCoapEndpointFactory implements CoapEndpointFactory {
             builder.setConfiguration(networkConfig);
             builder.setConnector(dtlsConnector);
             builder.setObservationStore(observationStore);
+            builder.setOptionRegistry(optionRegistry);
             return Future.succeededFuture(builder.build());
 
         } catch (final IllegalStateException ex) {
