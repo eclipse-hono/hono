@@ -1,4 +1,4 @@
-maven/mavencentral/at.yawk.lz4/lz4-java/1.11.1, Apache-2.0, approved, #31064
+maven/mavencentral/at.yawk.lz4/lz4-java/1.11.4, Apache-2.0, approved, #31064
 maven/mavencentral/biz.paluch.logging/logstash-gelf/1.15.1, MIT, approved, clearlydefined
 maven/mavencentral/ch.qos.logback/logback-classic/1.5.34, EPL-1.0 AND LGPL-2.1-only, approved, #18704
 maven/mavencentral/ch.qos.logback/logback-core/1.5.34, EPL-1.0 AND LGPL-2.1-only, approved, #15210
@@ -25,7 +25,7 @@ maven/mavencentral/com.github.jnr/jnr-x86asm/1.0.2, MIT, approved, CQ9094
 maven/mavencentral/com.github.luben/zstd-jni/1.5.7-16, BSD-2-Clause, approved, #19830
 maven/mavencentral/com.google.android/annotations/4.1.1.4, Apache-2.0, approved, clearlydefined
 maven/mavencentral/com.google.api/api-common/2.40.0, BSD-3-Clause, approved, #16959
-maven/mavencentral/com.google.api-client/google-api-client/2.7.0, Apache-2.0, approved, clearlydefined
+maven/mavencentral/com.google.api-client/google-api-client/2.7.0, Apache-2.0 AND BSD-3-Clause, approved, #33065
 maven/mavencentral/com.google.api/gax/2.57.0, BSD-3-Clause, approved, #16958
 maven/mavencentral/com.google.api/gax-grpc/2.57.0, BSD-3-Clause, approved, #17210
 maven/mavencentral/com.google.api/gax-httpjson/2.57.0, BSD-3-Clause, approved, #17187
@@ -113,29 +113,29 @@ maven/mavencentral/io.micrometer/micrometer-commons/1.14.7, Apache-2.0 AND (Apac
 maven/mavencentral/io.micrometer/micrometer-core/1.14.7, Apache-2.0 AND (Apache-2.0 AND MIT), approved, #17271
 maven/mavencentral/io.micrometer/micrometer-observation/1.14.7, Apache-2.0, approved, #17270
 maven/mavencentral/io.micrometer/micrometer-registry-prometheus-simpleclient/1.14.7, Apache-2.0, approved, clearlydefined
-maven/mavencentral/io.netty/netty-buffer/4.1.138.Final, Apache-2.0, approved, CQ21842
-maven/mavencentral/io.netty/netty-codec/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-codec-dns/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-codec-haproxy/4.1.138.Final, Apache-2.0 AND MIT AND BSD-3-Clause AND CC0-1.0 AND LicenseRef-Public-Domain, approved, CQ21553
-maven/mavencentral/io.netty/netty-codec-http2/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-codec-http/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-codec-mqtt/4.1.138.Final, Apache-2.0 OR LicenseRef-Public-Domain OR BSD-2-Clause OR MIT, approved, CQ15280
-maven/mavencentral/io.netty/netty-codec-socks/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-common/4.1.138.Final, Apache-2.0 AND MIT AND CC0-1.0, approved, CQ21843
-maven/mavencentral/io.netty/netty-handler/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-handler-proxy/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-resolver/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-resolver-dns/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-buffer/4.1.139.Final, Apache-2.0, approved, CQ21842
+maven/mavencentral/io.netty/netty-codec/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-codec-dns/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-codec-haproxy/4.1.139.Final, Apache-2.0 AND MIT AND BSD-3-Clause AND CC0-1.0 AND LicenseRef-Public-Domain, approved, CQ21553
+maven/mavencentral/io.netty/netty-codec-http2/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-codec-http/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-codec-mqtt/4.1.139.Final, Apache-2.0 OR LicenseRef-Public-Domain OR BSD-2-Clause OR MIT, approved, CQ15280
+maven/mavencentral/io.netty/netty-codec-socks/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-common/4.1.139.Final, Apache-2.0 AND MIT AND CC0-1.0, approved, CQ21843
+maven/mavencentral/io.netty/netty-handler/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-handler-proxy/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-resolver/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-resolver-dns/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
 maven/mavencentral/io.netty/netty-tcnative-boringssl-static/2.0.84.Final, Apache-2.0 OR LicenseRef-Public-Domain OR BSD-2-Clause OR MIT, approved, CQ15280
 maven/mavencentral/io.netty/netty-tcnative-classes/2.0.84.Final, Apache-2.0, approved, #23398
-maven/mavencentral/io.netty/netty-transport/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-transport-classes-epoll/4.1.138.Final, Apache-2.0, approved, #6366
-maven/mavencentral/io.netty/netty-transport-classes-kqueue/4.1.138.Final, Apache-2.0, approved, #4107
-maven/mavencentral/io.netty/netty-transport-native-epoll/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-transport-native-kqueue/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.netty/netty-transport-native-unix-common/4.1.138.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
-maven/mavencentral/io.opencensus/opencensus-api/0.31.1, Apache-2.0, approved, clearlydefined
-maven/mavencentral/io.opencensus/opencensus-contrib-http-util/0.31.1, Apache-2.0, approved, clearlydefined
+maven/mavencentral/io.netty/netty-transport/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-transport-classes-epoll/4.1.139.Final, Apache-2.0, approved, #6366
+maven/mavencentral/io.netty/netty-transport-classes-kqueue/4.1.139.Final, Apache-2.0, approved, #4107
+maven/mavencentral/io.netty/netty-transport-native-epoll/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-transport-native-kqueue/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.netty/netty-transport-native-unix-common/4.1.139.Final, Apache-2.0 AND BSD-3-Clause AND MIT, approved, CQ20926
+maven/mavencentral/io.opencensus/opencensus-api/0.31.1, Apache-2.0, approved, #33069
+maven/mavencentral/io.opencensus/opencensus-contrib-http-util/0.31.1, Apache-2.0, approved, #33099
 maven/mavencentral/io.opentelemetry.instrumentation/opentelemetry-instrumentation-annotations/2.10.0, Apache-2.0, approved, clearlydefined
 maven/mavencentral/io.opentelemetry.instrumentation/opentelemetry-instrumentation-annotations-support/2.10.0-alpha, Apache-2.0, approved, clearlydefined
 maven/mavencentral/io.opentelemetry.instrumentation/opentelemetry-instrumentation-api/2.10.0, Apache-2.0, approved, clearlydefined
@@ -174,60 +174,60 @@ maven/mavencentral/io.prometheus/simpleclient_tracer_otel_agent/0.16.0, Apache-2
 maven/mavencentral/io.quarkiverse.googlecloudservices/quarkus-google-cloud-common/2.18.0, Apache-2.0, approved, #25487
 maven/mavencentral/io.quarkiverse.googlecloudservices/quarkus-google-cloud-common-grpc/2.18.0, Apache-2.0, approved, #25511
 maven/mavencentral/io.quarkiverse.googlecloudservices/quarkus-google-cloud-pubsub/2.18.0, Apache-2.0, approved, #25524
-maven/mavencentral/io.quarkus.arc/arc/3.27.6, Apache-2.0, approved, #25508
-maven/mavencentral/io.quarkus/quarkus-agroal/3.27.6, Apache-2.0, approved, #25503
-maven/mavencentral/io.quarkus/quarkus-arc/3.27.6, Apache-2.0, approved, #25506
-maven/mavencentral/io.quarkus/quarkus-bootstrap-runner/3.27.6, Apache-2.0, approved, #25516
-maven/mavencentral/io.quarkus/quarkus-caffeine/3.27.6, Apache-2.0, approved, #25521
-maven/mavencentral/io.quarkus/quarkus-classloader-commons/3.27.6, Apache-2.0, approved, #25520
-maven/mavencentral/io.quarkus/quarkus-config-yaml/3.27.6, Apache-2.0, approved, #25501
-maven/mavencentral/io.quarkus/quarkus-core/3.27.6, Apache-2.0, approved, #25510
-maven/mavencentral/io.quarkus/quarkus-credentials/3.27.6, Apache-2.0, approved, #25530
-maven/mavencentral/io.quarkus/quarkus-datasource/3.27.6, Apache-2.0, approved, #25532
-maven/mavencentral/io.quarkus/quarkus-datasource-common/3.27.6, Apache-2.0, approved, #25529
-maven/mavencentral/io.quarkus/quarkus-development-mode-spi/3.27.6, Apache-2.0, approved, #25526
+maven/mavencentral/io.quarkus.arc/arc/3.27.6.1, Apache-2.0, approved, #25508
+maven/mavencentral/io.quarkus/quarkus-agroal/3.27.6.1, Apache-2.0, approved, #25503
+maven/mavencentral/io.quarkus/quarkus-arc/3.27.6.1, Apache-2.0, approved, #25506
+maven/mavencentral/io.quarkus/quarkus-bootstrap-runner/3.27.6.1, Apache-2.0, approved, #25516
+maven/mavencentral/io.quarkus/quarkus-caffeine/3.27.6.1, Apache-2.0, approved, #25521
+maven/mavencentral/io.quarkus/quarkus-classloader-commons/3.27.6.1, Apache-2.0, approved, #25520
+maven/mavencentral/io.quarkus/quarkus-config-yaml/3.27.6.1, Apache-2.0, approved, #25501
+maven/mavencentral/io.quarkus/quarkus-core/3.27.6.1, Apache-2.0, approved, #25510
+maven/mavencentral/io.quarkus/quarkus-credentials/3.27.6.1, Apache-2.0, approved, #25530
+maven/mavencentral/io.quarkus/quarkus-datasource/3.27.6.1, Apache-2.0, approved, #25532
+maven/mavencentral/io.quarkus/quarkus-datasource-common/3.27.6.1, Apache-2.0, approved, #25529
+maven/mavencentral/io.quarkus/quarkus-development-mode-spi/3.27.6.1, Apache-2.0, approved, #25526
 maven/mavencentral/io.quarkus/quarkus-fs-util/1.1.0, Apache-2.0, approved, clearlydefined
-maven/mavencentral/io.quarkus/quarkus-grpc-common/3.27.6, Apache-2.0, approved, #28053
-maven/mavencentral/io.quarkus/quarkus-jackson/3.27.6, Apache-2.0, approved, #25488
-maven/mavencentral/io.quarkus/quarkus-jdbc-h2/3.27.6, Apache-2.0, approved, #25512
-maven/mavencentral/io.quarkus/quarkus-jdbc-postgresql/3.27.6, Apache-2.0, approved, #25533
-maven/mavencentral/io.quarkus/quarkus-jsonp/3.27.6, Apache-2.0, approved, #25505
-maven/mavencentral/io.quarkus/quarkus-kafka-client/3.27.6, Apache-2.0, approved, #25490
-maven/mavencentral/io.quarkus/quarkus-kubernetes-client/3.27.6, Apache-2.0, approved, #25497
-maven/mavencentral/io.quarkus/quarkus-kubernetes-client-internal/3.27.6, Apache-2.0, approved, #25527
-maven/mavencentral/io.quarkus/quarkus-logging-gelf/3.27.6, Apache-2.0, approved, #25493
-maven/mavencentral/io.quarkus/quarkus-logging-json/3.27.6, Apache-2.0, approved, #28054
-maven/mavencentral/io.quarkus/quarkus-micrometer/3.27.6, Apache-2.0, approved, #25517
-maven/mavencentral/io.quarkus/quarkus-micrometer-registry-prometheus/3.27.6, Apache-2.0, approved, #28056
-maven/mavencentral/io.quarkus/quarkus-mutiny/3.27.6, Apache-2.0, approved, #25492
-maven/mavencentral/io.quarkus/quarkus-narayana-jta/3.27.6, Apache-2.0, approved, #25514
-maven/mavencentral/io.quarkus/quarkus-netty/3.27.6, Apache-2.0, approved, #27236
-maven/mavencentral/io.quarkus/quarkus-opentelemetry/3.27.6, Apache-2.0, approved, #25504
-maven/mavencentral/io.quarkus/quarkus-picocli/3.27.6, Apache-2.0, approved, #25496
-maven/mavencentral/io.quarkus/quarkus-rest/3.27.6, Apache-2.0, approved, #25491
-maven/mavencentral/io.quarkus/quarkus-rest-common/3.27.6, Apache-2.0, approved, #25518
-maven/mavencentral/io.quarkus/quarkus-rest-jackson/3.27.6, Apache-2.0, approved, #27224
-maven/mavencentral/io.quarkus/quarkus-rest-jackson-common/3.27.6, Apache-2.0, approved, #25502
-maven/mavencentral/io.quarkus/quarkus-security-runtime-spi/3.27.6, Apache-2.0, approved, #25515
-maven/mavencentral/io.quarkus/quarkus-smallrye-context-propagation/3.27.6, Apache-2.0, approved, #25523
-maven/mavencentral/io.quarkus/quarkus-smallrye-health/3.27.6, Apache-2.0, approved, #25525
-maven/mavencentral/io.quarkus/quarkus-tls-registry/3.27.6, Apache-2.0, approved, #25494
-maven/mavencentral/io.quarkus/quarkus-tls-registry-spi/3.27.6, Apache-2.0, approved, #25522
-maven/mavencentral/io.quarkus/quarkus-transaction-annotations/3.27.6, Apache-2.0, approved, #25513
-maven/mavencentral/io.quarkus/quarkus-vertx/3.27.6, EPL-2.0 OR Apache-2.0, approved, #25519
-maven/mavencentral/io.quarkus/quarkus-vertx-http/3.27.6, Apache-2.0 AND EPL-1.0 AND Apache-2.0, approved, #25509
-maven/mavencentral/io.quarkus/quarkus-vertx-latebound-mdc-provider/3.27.6, Apache-2.0, approved, #25500
-maven/mavencentral/io.quarkus/quarkus-virtual-threads/3.27.6, Apache-2.0, approved, #25489
-maven/mavencentral/io.quarkus/quarkus-websockets-next-spi/3.27.6, Apache-2.0, approved, #25531
-maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive/3.27.6, Apache-2.0, approved, #25528
-maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive-common/3.27.6, Apache-2.0, approved, #25499
-maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive-common-types/3.27.6, Apache-2.0, approved, #25507
-maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive-jackson/3.27.6, Apache-2.0, approved, #25495
-maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive-vertx/3.27.6, Apache-2.0, approved, #27225
+maven/mavencentral/io.quarkus/quarkus-grpc-common/3.27.6.1, Apache-2.0, approved, #28053
+maven/mavencentral/io.quarkus/quarkus-jackson/3.27.6.1, Apache-2.0, approved, #25488
+maven/mavencentral/io.quarkus/quarkus-jdbc-h2/3.27.6.1, Apache-2.0, approved, #25512
+maven/mavencentral/io.quarkus/quarkus-jdbc-postgresql/3.27.6.1, Apache-2.0, approved, #25533
+maven/mavencentral/io.quarkus/quarkus-jsonp/3.27.6.1, Apache-2.0, approved, #25505
+maven/mavencentral/io.quarkus/quarkus-kafka-client/3.27.6.1, Apache-2.0, approved, #25490
+maven/mavencentral/io.quarkus/quarkus-kubernetes-client/3.27.6.1, Apache-2.0, approved, #25497
+maven/mavencentral/io.quarkus/quarkus-kubernetes-client-internal/3.27.6.1, Apache-2.0, approved, #25527
+maven/mavencentral/io.quarkus/quarkus-logging-gelf/3.27.6.1, Apache-2.0, approved, #25493
+maven/mavencentral/io.quarkus/quarkus-logging-json/3.27.6.1, Apache-2.0, approved, #28054
+maven/mavencentral/io.quarkus/quarkus-micrometer/3.27.6.1, Apache-2.0, approved, #25517
+maven/mavencentral/io.quarkus/quarkus-micrometer-registry-prometheus/3.27.6.1, Apache-2.0, approved, #28056
+maven/mavencentral/io.quarkus/quarkus-mutiny/3.27.6.1, Apache-2.0, approved, #25492
+maven/mavencentral/io.quarkus/quarkus-narayana-jta/3.27.6.1, Apache-2.0, approved, #25514
+maven/mavencentral/io.quarkus/quarkus-netty/3.27.6.1, Apache-2.0, approved, #27236
+maven/mavencentral/io.quarkus/quarkus-opentelemetry/3.27.6.1, Apache-2.0, approved, #25504
+maven/mavencentral/io.quarkus/quarkus-picocli/3.27.6.1, Apache-2.0, approved, #25496
+maven/mavencentral/io.quarkus/quarkus-rest/3.27.6.1, Apache-2.0, approved, #25491
+maven/mavencentral/io.quarkus/quarkus-rest-common/3.27.6.1, Apache-2.0, approved, #25518
+maven/mavencentral/io.quarkus/quarkus-rest-jackson/3.27.6.1, Apache-2.0, approved, #27224
+maven/mavencentral/io.quarkus/quarkus-rest-jackson-common/3.27.6.1, Apache-2.0, approved, #25502
+maven/mavencentral/io.quarkus/quarkus-security-runtime-spi/3.27.6.1, Apache-2.0, approved, #25515
+maven/mavencentral/io.quarkus/quarkus-smallrye-context-propagation/3.27.6.1, Apache-2.0, approved, #25523
+maven/mavencentral/io.quarkus/quarkus-smallrye-health/3.27.6.1, Apache-2.0, approved, #25525
+maven/mavencentral/io.quarkus/quarkus-tls-registry/3.27.6.1, Apache-2.0, approved, #25494
+maven/mavencentral/io.quarkus/quarkus-tls-registry-spi/3.27.6.1, Apache-2.0, approved, #25522
+maven/mavencentral/io.quarkus/quarkus-transaction-annotations/3.27.6.1, Apache-2.0, approved, #25513
+maven/mavencentral/io.quarkus/quarkus-vertx/3.27.6.1, EPL-2.0 OR Apache-2.0, approved, #25519
+maven/mavencentral/io.quarkus/quarkus-vertx-http/3.27.6.1, Apache-2.0 AND EPL-1.0 AND Apache-2.0, approved, #25509
+maven/mavencentral/io.quarkus/quarkus-vertx-latebound-mdc-provider/3.27.6.1, Apache-2.0, approved, #25500
+maven/mavencentral/io.quarkus/quarkus-virtual-threads/3.27.6.1, Apache-2.0, approved, #25489
+maven/mavencentral/io.quarkus/quarkus-websockets-next-spi/3.27.6.1, Apache-2.0, approved, #25531
+maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive/3.27.6.1, Apache-2.0, approved, #25528
+maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive-common/3.27.6.1, Apache-2.0, approved, #25499
+maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive-common-types/3.27.6.1, Apache-2.0, approved, #25507
+maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive-jackson/3.27.6.1, Apache-2.0, approved, #25495
+maven/mavencentral/io.quarkus.resteasy.reactive/resteasy-reactive-vertx/3.27.6.1, Apache-2.0, approved, #27225
 maven/mavencentral/io.quarkus.security/quarkus-security/2.2.1, Apache-2.0, approved, clearlydefined
-maven/mavencentral/io.quarkus.vertx.utils/quarkus-vertx-utils/3.27.6, Apache-2.0, approved, #25498
+maven/mavencentral/io.quarkus.vertx.utils/quarkus-vertx-utils/3.27.6.1, Apache-2.0, approved, #25498
 maven/mavencentral/io.reactivex.rxjava3/rxjava/3.1.10, Apache-2.0, approved, clearlydefined
-maven/mavencentral/io.smallrye.certs/smallrye-private-key-pem-parser/0.9.2, Apache-2.0, approved, clearlydefined
+maven/mavencentral/io.smallrye.certs/smallrye-private-key-pem-parser/0.9.4, Apache-2.0, approved, clearlydefined
 maven/mavencentral/io.smallrye.common/smallrye-common-annotation/2.13.9, Apache-2.0, approved, #22776
 maven/mavencentral/io.smallrye.common/smallrye-common-classloader/2.13.9, Apache-2.0, approved, #22760
 maven/mavencentral/io.smallrye.common/smallrye-common-constraint/2.13.9, Apache-2.0, approved, #22743
@@ -263,27 +263,27 @@ maven/mavencentral/io.smallrye/smallrye-fault-tolerance-vertx/6.9.4, Apache-2.0,
 maven/mavencentral/io.smallrye/smallrye-health/4.2.0, Apache-2.0, approved, clearlydefined
 maven/mavencentral/io.smallrye/smallrye-health-api/4.2.0, Apache-2.0, approved, clearlydefined
 maven/mavencentral/io.smallrye/smallrye-health-provided-checks/4.2.0, Apache-2.0, approved, clearlydefined
-maven/mavencentral/io.vertx/vertx-auth-common/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-auth-jdbc/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-auth-mongo/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-bridge-common/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-core/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-grpc/4.5.34, Apache-2.0 AND EPL-1.0 AND Apache-2.0, approved, #14668
-maven/mavencentral/io.vertx/vertx-grpc-client/4.5.34, EPL-2.0 OR Apache-2.0, approved, #14667
-maven/mavencentral/io.vertx/vertx-grpc-common/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-grpc-server/4.5.34, EPL-2.0 OR Apache-2.0, approved, #14669
-maven/mavencentral/io.vertx/vertx-health-check/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-jdbc-client/4.5.34, Apache-2.0 AND EPL-1.0 AND (EPL-2.0 OR Apache-2.0) AND Apache-2.0, approved, #14671
-maven/mavencentral/io.vertx/vertx-junit5/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-kafka-client/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-mongo-client/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-mqtt/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-proton/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-sql-client/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-uri-template/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-web/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-web-client/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
-maven/mavencentral/io.vertx/vertx-web-common/4.5.34, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-auth-common/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-auth-jdbc/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-auth-mongo/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-bridge-common/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-core/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-grpc/4.5.35, Apache-2.0 AND EPL-1.0 AND Apache-2.0, approved, #14668
+maven/mavencentral/io.vertx/vertx-grpc-client/4.5.35, EPL-2.0 OR Apache-2.0, approved, #14667
+maven/mavencentral/io.vertx/vertx-grpc-common/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-grpc-server/4.5.35, EPL-2.0 OR Apache-2.0, approved, #14669
+maven/mavencentral/io.vertx/vertx-health-check/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-jdbc-client/4.5.35, Apache-2.0 AND EPL-1.0 AND (EPL-2.0 OR Apache-2.0) AND Apache-2.0, approved, #14671
+maven/mavencentral/io.vertx/vertx-junit5/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-kafka-client/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-mongo-client/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-mqtt/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-proton/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-sql-client/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-uri-template/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-web/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-web-client/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
+maven/mavencentral/io.vertx/vertx-web-common/4.5.35, EPL-2.0 OR Apache-2.0, approved, rt.vertx
 maven/mavencentral/jakarta.activation/jakarta.activation-api/2.1.3, BSD-3-Clause OR EPL-2.0 OR GPL-2.0-only WITH Classpath-Exception-2.0, approved, #8015
 maven/mavencentral/jakarta.annotation/jakarta.annotation-api/3.0.0, EPL-2.0 OR GPL-2.0-only with Classpath-exception-2.0, approved, ee4j.ca
 maven/mavencentral/jakarta.el/jakarta.el-api/6.0.1, EPL-2.0 OR GPL-2.0-only with Classpath-exception-2.0, approved, ee4j.el
@@ -370,7 +370,7 @@ maven/mavencentral/org.reactivestreams/reactive-streams/1.0.4, CC0-1.0, approved
 maven/mavencentral/org.slf4j/slf4j-api/2.0.17, MIT, approved, #5915
 maven/mavencentral/org.snakeyaml/snakeyaml-engine/2.9, Apache-2.0, approved, #18860
 maven/mavencentral/org.springframework.security/spring-security-crypto/6.5.10, Apache-2.0 AND ISC, approved, #22171
-maven/mavencentral/org.threeten/threetenbp/1.7.1, BSD-3-Clause, approved, clearlydefined
+maven/mavencentral/org.threeten/threetenbp/1.7.1, BSD-3-Clause, approved, #33040
 maven/mavencentral/org.wildfly.common/wildfly-common/2.0.1, Apache-2.0, approved, clearlydefined
 maven/mavencentral/org.wildfly.security/wildfly-elytron-asn1/2.6.10.SP1, Apache-2.0, approved, #16638
 maven/mavencentral/org.wildfly.security/wildfly-elytron-auth/2.6.10.SP1, Apache-2.0, approved, #16640
@@ -401,5 +401,5 @@ maven/mavencentral/org.wildfly.security/wildfly-elytron-util/2.6.10.SP1, Apache-
 maven/mavencentral/org.wildfly.security/wildfly-elytron-x500/2.6.10.SP1, Apache-2.0, approved, #16665
 maven/mavencentral/org.wildfly.security/wildfly-elytron-x500-cert/2.6.10.SP1, Apache-2.0, approved, #16664
 maven/mavencentral/org.wildfly.security/wildfly-elytron-x500-cert-util/2.6.10.SP1, Apache-2.0, approved, #16663
-maven/mavencentral/org.xerial.snappy/snappy-java/1.1.10.8, Apache-2.0 AND (Apache-2.0 AND BSD-3-Clause), approved, #9098
+maven/mavencentral/org.xerial.snappy/snappy-java/1.1.10.11, Apache-2.0 AND (Apache-2.0 AND BSD-3-Clause), approved, #9098
 maven/mavencentral/org.yaml/snakeyaml/2.4, Apache-2.0, approved, #19469
