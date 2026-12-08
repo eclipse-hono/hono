@@ -29,6 +29,7 @@
   <description>Quarkus based Hono Command line Interface</description>
 
   <properties>
+    <jline.version>3.29.0</jline.version>
     <maven.deploy.skip>true</maven.deploy.skip>
     <maven.install.skip>true</maven.install.skip>
     <maven.source.skip>true</maven.source.skip>
@@ -91,12 +92,13 @@
       <version>4.7.7</version>
     </dependency>
     <dependency>
-      <groupId>net.java.dev.jna</groupId>
-      <artifactId>jna</artifactId>
+      <groupId>org.fusesource.jansi</groupId>
+      <artifactId>jansi</artifactId>
+      <version>2.4.3</version>
     </dependency>
     <dependency>
-      <groupId>org.jline</groupId>
-      <artifactId>jansi</artifactId>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna</artifactId>
     </dependency>
     <dependency>
       <groupId>com.googlecode.juniversalchardet</groupId>
