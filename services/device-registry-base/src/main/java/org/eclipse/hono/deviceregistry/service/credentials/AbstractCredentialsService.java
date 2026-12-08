@@ -49,7 +49,7 @@ public abstract class AbstractCredentialsService implements CredentialsService, 
     /**
      * The service to use for retrieving information about tenants.
      */
-    protected TenantInformationService tenantInformationService = new NoopTenantInformationService();
+    protected TenantInformationService tenantInformationService = NoopTenantInformationService.INSTANCE;
 
     private DeviceAndGatewayAutoProvisioner deviceAndGatewayAutoProvisioner;
 
