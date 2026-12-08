@@ -28,7 +28,6 @@ import org.eclipse.hono.service.management.tenant.TenantManagementService;
 import org.eclipse.hono.service.tenant.AbstractTenantServiceTest;
 import org.eclipse.hono.service.tenant.TenantService;
 import org.eclipse.hono.util.RegistryManagementConstants;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,11 +35,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.parallel.Execution;
+import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import io.opentracing.noop.NoopSpan;
-import io.vertx.core.Promise;
 import io.vertx.core.Vertx;
 import io.vertx.junit5.Timeout;
 import io.vertx.junit5.VertxExtension;
@@ -52,28 +52,30 @@ import io.vertx.junit5.VertxTestContext;
 @ExtendWith(VertxExtension.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @Timeout(value = 5, timeUnit = TimeUnit.SECONDS)
+@Execution(ExecutionMode.SAME_THREAD)
 public class MongoDbBasedTenantServiceTest implements AbstractTenantServiceTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(MongoDbBasedTenantServiceTest.class);
 
-    private final MongoDbBasedTenantsConfigProperties config = new MongoDbBasedTenantsConfigProperties();
-    private MongoDbBasedTenantService tenantService;
-    private MongoDbBasedTenantManagementService tenantManagementService;
-    private MongoDbBasedTenantDao dao;
-    private Vertx vertx;
+    private static MongoDbBasedTenantsConfigProperties config;
+    private static MongoDbBasedTenantDao dao;
+    private static MongoDbBasedTenantService tenantService;
+    private static MongoDbBasedTenantManagementService tenantManagementService;
 
     /**
      * Starts up the service.
      *
      * @param testContext The test context to use for running asynchronous tests.
+     * @param vertx The Vert.x instance to use for asynchronous operations.
      */
     @BeforeAll
-    public void startService(final VertxTestContext testContext) {
+    public void startService(final VertxTestContext testContext, final Vertx vertx) {
 
-        vertx = Vertx.vertx();
-        dao = MongoDbTestUtils.getTenantDao(vertx, "hono-tenants-test");
+        config = new MongoDbBasedTenantsConfigProperties();
         // set the cache max age to a non-default value for testing
         config.setCacheMaxAge(MongoDbBasedTenantsConfigProperties.DEFAULT_MAX_AGE_SECONDS + 123);
+
+        dao = MongoDbTestUtils.getTenantDao(vertx);
         tenantService = new MongoDbBasedTenantService(dao, config);
         tenantManagementService = new MongoDbBasedTenantManagementService(vertx, dao, config);
         dao.createIndices().onComplete(testContext.succeedingThenComplete());
@@ -97,25 +99,6 @@ public class MongoDbBasedTenantServiceTest implements AbstractTenantServiceTest 
     @AfterEach
     public void cleanCollection(final VertxTestContext testContext) {
         dao.deleteAllFromCollection().onComplete(testContext.succeedingThenComplete());
-    }
-
-    /**
-     * Releases the connection to the Mongo DB.
-     *
-     * @param testContext The test context to use for running asynchronous tests.
-     */
-    @AfterAll
-    public void closeDao(final VertxTestContext testContext) {
-        final Promise<Void> daoCloseHandler = Promise.promise();
-        dao.close(daoCloseHandler);
-
-        daoCloseHandler.future()
-                .compose(ok -> {
-                    final Promise<Void> vertxCloseHandler = Promise.promise();
-                    vertx.close(vertxCloseHandler);
-                    return vertxCloseHandler.future();
-                })
-                .onComplete(testContext.succeedingThenComplete());
     }
 
     @Override

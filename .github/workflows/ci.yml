@@ -47,10 +47,10 @@ jobs:
   build:
     needs: pre_job
     if: needs.pre_job.outputs.should_skip != 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
-        device-registry-name: [file,jdbc,mongodb-6.0,mongodb-7.0]
+        device-registry-name: [file,jdbc,mongodb-7.0,mongodb-8.3, mongodb-9.0]
         include:
         # Use Quarkus JVM images: file registry, AMQP messaging, Command Router with embedded cache
         - device-registry-name: file
@@ -58,26 +58,36 @@ jobs:
           commandrouting-cache: embedded
           messaging-type: amqp
           kafka-image-name: 'non-existent' # no Kafka needed for this setup, but maven-docker-plugin requires non-empty name
+          mongodb-image-name: 'mongo:7.0.48' # this is only used for running the unit tests here
 
-          mongodb-image-name: 'mongo:6.0' # this is only needed for running the unit tests here
         # Use Quarkus JVM images: JDBC registry, Kafka 4.2 messaging, Command Router with embedded cache
         - device-registry-name: jdbc
           device-registry: jdbc
           commandrouting-cache: embedded
           messaging-type: kafka
-          kafka-image-name: 'docker.io/apache/kafka:4.2.1'
-          mongodb-image-name: 'mongo:7.0' # this is only needed for running the unit tests here
-        # Use Quarkus JVM images: MongoDB 6.0 registry, Kafka 4.1 messaging, Command Router with Redis cache
-        - device-registry-name: mongodb-6.0
-          device-registry: mongodb
-          mongodb-image-name: 'mongo:6.0'
-          commandrouting-cache: redis
-          messaging-type: kafka
-          kafka-image-name: 'docker.io/apache/kafka:4.1.2'
-        # Use Quarkus JVM images: MongoDB 7.0 registry, Kafka 4.3 messaging, Command Router with data grid
+          kafka-image-name: 'docker.io/apache/kafka:4.2.2'
+          mongodb-image-name: 'mongo:8.3.17' # this is only used for running the unit tests here
+
+        # Use Quarkus JVM images: MongoDB 7.0 registry, Kafka 4.1 messaging, Command Router with data grid
         - device-registry-name: mongodb-7.0
           device-registry: mongodb
-          mongodb-image-name: 'mongo:7.0'
+          mongodb-image-name: 'mongo:7.0.48'
+          commandrouting-cache: server
+          messaging-type: kafka
+          kafka-image-name: 'docker.io/apache/kafka:4.1.2'
+
+        # Use Quarkus JVM images: MongoDB 8.3 registry, Kafka 4.2 messaging, Command Router with data grid
+        - device-registry-name: mongodb-8.3
+          device-registry: mongodb
+          mongodb-image-name: 'mongo:8.3.17'
+          commandrouting-cache: server
+          messaging-type: kafka
+          kafka-image-name: 'docker.io/apache/kafka:4.2.2'
+
+        # Use Quarkus JVM images: MongoDB 9.0 registry, Kafka 4.3 messaging, Command Router with data grid
+        - device-registry-name: mongodb-9.0
+          device-registry: mongodb
+          mongodb-image-name: 'mongo:9.0.8'
           commandrouting-cache: server
           messaging-type: kafka
           kafka-image-name: 'docker.io/apache/kafka:4.3.1'

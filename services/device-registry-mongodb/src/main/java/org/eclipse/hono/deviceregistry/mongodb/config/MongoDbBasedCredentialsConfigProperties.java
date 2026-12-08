@@ -18,9 +18,13 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
+
 /**
  * Configuration properties for Hono's credentials service and management APIs.
  */
+@Singleton
 public final class MongoDbBasedCredentialsConfigProperties extends AbstractMongoDbBasedRegistryConfigProperties {
 
     /**
@@ -45,8 +49,10 @@ public final class MongoDbBasedCredentialsConfigProperties extends AbstractMongo
      * @param options The options.
      * @throws NullPointerException if options are {@code null}.
      */
+    @Inject
     public MongoDbBasedCredentialsConfigProperties(final MongoDbBasedCredentialsConfigOptions options) {
         super(options.cacheMaxAge());
+        this.setDatabaseName(options.databaseName());
         this.setCollectionName(options.collectionName());
         options.encryptionKeyFile().ifPresent(this::setEncryptionKeyFile);
         options.hashAlgorithmsWhitelist()
