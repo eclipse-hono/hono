@@ -153,7 +153,7 @@
      -->
     <docker.image.additional.tag></docker.image.additional.tag>
 
-    <!-- 
+    <!--
       By default, do not push container images to registry.
      -->
     <docker.skip.push>true</docker.skip.push>
@@ -346,7 +346,7 @@
             <dependency>
               <groupId>com.puppycrawl.tools</groupId>
               <artifactId>checkstyle</artifactId>
-              <version>12.3.0</version>
+              <version>12.3.1</version>
             </dependency>
           </dependencies>
           <executions>
