@@ -42,7 +42,7 @@ maven/mavencentral/com.google.code.gson/gson/2.13.2, Apache-2.0, approved, #2065
 maven/mavencentral/com.googlecode.juniversalchardet/juniversalchardet/1.0.3, MPL-1.1, approved, CQ10305
 maven/mavencentral/com.google.errorprone/error_prone_annotations/2.41.0, Apache-2.0, approved, #22631
 maven/mavencentral/com.google.guava/failureaccess/1.0.1, Apache-2.0, approved, CQ22654
-maven/mavencentral/com.google.guava/guava/33.6.0-jre, Apache-2.0 AND CC-PDDC, approved, #27169
+maven/mavencentral/com.google.guava/guava/33.7.2-jre, Apache-2.0 AND CC0-1.0 AND CC-PDDC, approved, #30287
 maven/mavencentral/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava, Apache-2.0, approved, CQ22657
 maven/mavencentral/com.google.http-client/google-http-client/1.47.1, Apache-2.0, approved, #21201
 maven/mavencentral/com.google.http-client/google-http-client-apache-v2/1.47.1, Apache-2.0, approved, clearlydefined
