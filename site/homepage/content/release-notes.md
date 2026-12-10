@@ -7,6 +7,19 @@ description = "Information about changes in recent Hono releases. Includes new f
 
 ### Fixes & Enhancements
 
+* The JDBC based Device Registry did not require clients of its HTTP based management API to authenticate, even if
+  the `hono.registry.http.authenticationRequired` configuration property had been set to `true` (which is the default).
+  This has been fixed. The registry now fails to start if authentication is required but no authentication provider is
+  available, instead of exposing the management API without authentication.
+  Note that the JDBC based registry currently does not provide an authentication provider for the management API.
+  Consequently, existing deployments in which the registry is running with its default configuration will fail to start
+  after the upgrade, unless the `hono.registry.http.authenticationRequired` property is explicitly set to `false`.
+  This should only be done if access to the endpoint is restricted by other means, e.g. network policies or an
+  authenticating reverse proxy. Please refer to the
+  [JDBC Based Device Registry Configuration]({{% doclink "/admin-guide/jdbc-device-registry-config/#service-configuration" %}})
+  for details.
+  This fix will not be back-ported to the 2.6.x series. Users of the JDBC based Device Registry are therefore
+  strongly advised to upgrade to Hono 2.7.1 as soon as possible.
 * Hono has been updated to the 3.27.6.1 Long Term Support (LTS) version of Quarkus which includes bug fixes and updates
   to other libraries that Hono depends on.
 
