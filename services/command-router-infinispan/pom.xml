@@ -87,6 +87,12 @@
           </plugin>
         </plugins>
       </build>
+      <dependencies>
+        <dependency>
+          <groupId>org.infinispan.protostream</groupId>
+          <artifactId>protostream-processor</artifactId>
+        </dependency>
+      </dependencies>
     </profile>
   </profiles>
 
