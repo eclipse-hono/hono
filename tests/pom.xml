@@ -35,6 +35,8 @@
     <maven.source.skip>true</maven.source.skip>
     <maven.install.skip>true</maven.install.skip>
     <gpg.skip>true</gpg.skip>
+    <!-- do not register Mockito agent in Surefire plugin because this module does not use Mockito for testing -->
+    <argLine.mockito.agent/>
 
     <custom.network.name>hono-test</custom.network.name>
 
