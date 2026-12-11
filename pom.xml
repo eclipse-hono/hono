@@ -160,6 +160,15 @@
 
     <!-- skip acquisition of code coverage information when running unit tests by default -->
     <jacoco.skip>true</jacoco.skip>
+    <!-- default empty argLine for Maven Surefire plugin -->
+    <argLine/>
+    <!--
+      Surefire argLine for registering Mockito agent.
+      This allows us to register the Mockito agent by default (see dependencyManagement section below),
+      because almost all modules use Mockito for testing.
+      Projects that do not use Mockito need to explicitly clear this property.
+     -->
+    <argLine.mockito.agent>-javaagent:"${org.mockito:mockito-core:jar}"</argLine.mockito.agent>
   </properties>
 
   <modules>
@@ -281,8 +290,9 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.5.4</version>
+          <version>3.6.1</version>
           <configuration>
+            <argLine>@{argLine} ${argLine.mockito.agent}</argLine>
             <systemPropertyVariables>
               <!-- use Base64 encoder/decoder that is compatible with vert.x 3 -->
               <vertx.json.base64>legacy</vertx.json.base64>
@@ -302,8 +312,9 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-failsafe-plugin</artifactId>
-          <version>3.5.4</version>
+          <version>3.6.1</version>
           <configuration>
+            <argLine>@{argLine}</argLine>
             <systemPropertyVariables>
               <!-- use Base64 encoder/decoder that is compatible with vert.x 3 -->
               <vertx.json.base64>legacy</vertx.json.base64>
@@ -319,6 +330,12 @@
           <artifactId>maven-dependency-plugin</artifactId>
           <version>3.9.0</version>
           <executions>
+            <!-- allow the Surefire plugin to resolve artifacts to be registered as Java Agents during the build -->
+            <execution>
+              <goals>
+                <goal>properties</goal>
+              </goals>
+            </execution>
             <execution>
               <id>copy_legal_docs</id>
               <phase>prepare-package</phase>
