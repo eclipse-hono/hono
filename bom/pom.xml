@@ -34,8 +34,8 @@
     <cryptvault.version>1.0.2</cryptvault.version>
     <dispatch-router.image.name>quay.io/interconnectedcloud/qdrouterd:1.17.1</dispatch-router.image.name>
     <guava.version>33.6.0-jre</guava.version>
-    <!-- this needs to be kept in sync with the infinispan version defined in the Quarkus platform-bom -->
-    <infinispan.version>15.0.19.Final</infinispan.version>
+    <infinispan.protostream.version>5.0.14.Final</infinispan.protostream.version>
+    <infinispan.version>15.0.22.Final</infinispan.version>
     <infinispan-image.name>quay.io/infinispan/server:15.2.6.Final</infinispan-image.name>
     <jaeger.image.name>cr.jaegertracing.io/jaegertracing/jaeger:2.20.0</jaeger.image.name>
     <java-base-image.name>docker.io/library/eclipse-temurin:21-jre-ubi9-minimal</java-base-image.name>
@@ -597,21 +597,49 @@ quarkus.vertx.max-event-loop-execute-time=${max.event-loop.execute-time:20000}
         <artifactId>cryptvault</artifactId>
         <version>${cryptvault.version}</version>
       </dependency>
+
+      <!-- Infinispan dependencies -->
       <dependency>
         <groupId>org.infinispan</groupId>
-        <artifactId>infinispan-core</artifactId>
+        <artifactId>infinispan-bom</artifactId>
+        <version>${infinispan.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.infinispan</groupId>
+        <artifactId>infinispan-client-hotrod-graalvm</artifactId>
         <version>${infinispan.version}</version>
       </dependency>
       <dependency>
         <groupId>org.infinispan</groupId>
         <artifactId>infinispan-client-hotrod</artifactId>
-        <exclusions>
-          <exclusion>
-            <groupId>io.netty</groupId>
-            <artifactId>netty-transport-native-epoll</artifactId>
-          </exclusion>
-        </exclusions>
         <version>${infinispan.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.infinispan</groupId>
+        <artifactId>infinispan-commons</artifactId>
+        <version>${infinispan.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.infinispan.protostream</groupId>
+        <artifactId>protostream-processor</artifactId>
+        <version>${infinispan.protostream.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.infinispan.protostream</groupId>
+        <artifactId>protostream-types</artifactId>
+        <version>${infinispan.protostream.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.infinispan.protostream</groupId>
+        <artifactId>protostream</artifactId>
+        <version>${infinispan.protostream.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>jakarta.enterprise</groupId>
+        <artifactId>jakarta.enterprise.lang-model</artifactId>
+        <version>4.1.0</version>
       </dependency>
       <dependency>
         <groupId>org.apache.kafka</groupId>

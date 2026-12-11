@@ -38,13 +38,38 @@
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
     </dependency>
+      <!--
+        Use Infinispan provided dependencies for GraalVM native image builds.
+        These include meta data for the GraalVM native image build process.
+      -->
     <dependency>
       <groupId>org.infinispan</groupId>
-      <artifactId>infinispan-core</artifactId>
+      <artifactId>infinispan-core-graalvm</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>org.graalvm.sdk</groupId>
+          <artifactId>graal-sdk</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.infinispan</groupId>
-      <artifactId>infinispan-client-hotrod</artifactId>
+      <artifactId>infinispan-client-hotrod-graalvm</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>org.graalvm.sdk</groupId>
+          <artifactId>graal-sdk</artifactId>
+        </exclusion>
+        <!--
+            We explicitly remove support for native epoll transport in Netty
+            here, as it is not compatible with GraalVM native image builds.
+            Non-native builds of services will (re-)include this dependency explicitly.
+        -->
+        <exclusion>
+          <groupId>io.netty</groupId>
+          <artifactId>netty-transport-native-epoll</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.infinispan</groupId>
@@ -146,6 +171,6 @@
           </systemPropertyVariables>
         </configuration>
       </plugin>
-  </plugins>
+    </plugins>
   </build>
 </project>
