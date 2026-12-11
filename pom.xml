@@ -163,12 +163,12 @@
     <!-- default empty argLine for Maven Surefire plugin -->
     <argLine/>
     <!--
-      Default Surefire argLine for registering Mockito agent.
+      Surefire argLine for registering Mockito agent.
       This allows us to register the Mockito agent by default (see dependencyManagement section below),
       because almost all modules use Mockito for testing.
       Projects that do not use Mockito need to explicitly clear this property.
      -->
-    <argLine.mockito.agent>-javaagent:${org.mockito:mockito-core:jar}</argLine.mockito.agent>
+    <argLine.mockito.agent>-javaagent:"${org.mockito:mockito-core:jar}"</argLine.mockito.agent>
   </properties>
 
   <modules>
