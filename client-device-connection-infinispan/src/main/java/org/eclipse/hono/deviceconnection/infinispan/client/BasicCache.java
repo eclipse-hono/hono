@@ -25,7 +25,6 @@ import java.util.function.Function;
 
 import org.eclipse.hono.client.ServerErrorException;
 import org.eclipse.hono.deviceconnection.common.Cache;
-import org.eclipse.hono.util.Futures;
 import org.eclipse.hono.util.Lifecycle;
 import org.infinispan.commons.api.BasicCacheContainer;
 import org.slf4j.Logger;
@@ -113,20 +112,20 @@ public abstract class BasicCache<K, V> implements Cache<K, V>, Lifecycle {
      * Performs a task with a connected cache.
      * <p>
      * The method checks if the cache instance has been set. If that is the case, then the
-     * supplier will be invoked, providing a <em>non-null</em> cache instance.
+     * supplier will be invoked with the cache.
      * <p>
      * If the cache has not been set (yet) or it has been stopped, the supplier will not be
-     * called and a failed future will be returned, provided by {@link #noConnectionFailure()}.
+     * called and a failed future, provided by {@link #noConnectionFailure()}, will be returned.
      *
      * @param <T> The type of the return value.
-     * @param futureSupplier The supplier, providing the operation which should be invoked.
-     * @return The future, tracking the result of the operation.
+     * @param futureSupplier The operation to perform on the cache.
+     * @return The outcome of the operation.
      */
     protected final <T> Future<T> withCache(
             final Function<org.infinispan.commons.api.BasicCache<K, V>, CompletionStage<T>> futureSupplier) {
 
         return Optional.ofNullable(cache)
-                .map(c -> Futures.create(() -> futureSupplier.apply(c)))
+                .map(c -> Future.fromCompletionStage(futureSupplier.apply(c), vertx.getOrCreateContext()))
                 .orElseGet(BasicCache::noConnectionFailure)
                 .onComplete(this::postCacheAccess);
     }

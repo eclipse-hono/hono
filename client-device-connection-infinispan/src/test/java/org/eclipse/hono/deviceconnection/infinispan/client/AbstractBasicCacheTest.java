@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2020, 2022 Contributors to the Eclipse Foundation
+ * Copyright (c) 2020 Contributors to the Eclipse Foundation
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information regarding copyright ownership.
@@ -35,7 +35,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-import io.vertx.core.Vertx;
+import io.vertx.core.impl.ContextInternal;
+import io.vertx.core.impl.VertxInternal;
+import io.vertx.core.impl.future.PromiseImpl;
 import io.vertx.junit5.Timeout;
 import io.vertx.junit5.VertxExtension;
 import io.vertx.junit5.VertxTestContext;
@@ -48,7 +50,7 @@ import io.vertx.junit5.VertxTestContext;
 @Timeout(timeUnit = TimeUnit.SECONDS, value = 5)
 abstract class AbstractBasicCacheTest {
 
-    protected Vertx vertx;
+    protected VertxInternal vertx;
 
     /**
      * Gets the cache to be tested.
@@ -69,8 +71,10 @@ abstract class AbstractBasicCacheTest {
      */
     @BeforeEach
     void setUpVertx() {
-        vertx = mock(Vertx.class);
-        VertxMockSupport.executeBlockingCodeImmediately(vertx);
+        vertx = mock(VertxInternal.class);
+        final ContextInternal context = VertxMockSupport.mockContextInternal(vertx);
+        when(context.promise()).thenReturn(new PromiseImpl<>());
+        VertxMockSupport.executeBlockingCodeImmediately(vertx, context);
     }
 
     /**
