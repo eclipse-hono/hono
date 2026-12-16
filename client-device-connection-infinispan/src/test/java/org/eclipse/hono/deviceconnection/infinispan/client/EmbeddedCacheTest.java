@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2020, 2021 Contributors to the Eclipse Foundation
+ * Copyright (c) 2020 Contributors to the Eclipse Foundation
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information regarding copyright ownership.
@@ -56,7 +56,7 @@ class EmbeddedCacheTest extends AbstractBasicCacheTest {
 
     @Override
     protected org.infinispan.commons.api.BasicCache<Object, Object> givenAConnectedInfinispanCache() {
-        @SuppressWarnings("unchecked")
+        @SuppressWarnings({ "unchecked", "null" })
         final Cache<Object, Object> result = mock(Cache.class);
         when(cacheManager.getCache(anyString())).thenReturn(result);
         when(cacheManager.getStatus()).thenReturn(ComponentStatus.RUNNING);

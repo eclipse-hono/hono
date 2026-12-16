@@ -56,9 +56,10 @@ class HotrodCacheTest extends AbstractBasicCacheTest {
 
     @Override
     protected org.infinispan.client.hotrod.RemoteCache<Object, Object> givenAConnectedInfinispanCache() {
+        @SuppressWarnings("null")
         final Configuration configuration = mock(Configuration.class);
         when(configuration.forceReturnValues()).thenReturn(false);
-        @SuppressWarnings("unchecked")
+        @SuppressWarnings({ "unchecked", "null" })
         final org.infinispan.client.hotrod.RemoteCache<Object, Object> result = mock(org.infinispan.client.hotrod.RemoteCache.class);
         when(remoteCacheManager.getCache(anyString())).thenReturn(result);
         when(remoteCacheManager.getConfiguration()).thenReturn(configuration);

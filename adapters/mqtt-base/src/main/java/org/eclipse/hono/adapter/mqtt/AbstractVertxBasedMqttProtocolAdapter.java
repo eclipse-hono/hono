@@ -82,7 +82,6 @@ import org.eclipse.hono.tracing.TenantTraceSamplingHelper;
 import org.eclipse.hono.tracing.TracingHelper;
 import org.eclipse.hono.util.CommandConstants;
 import org.eclipse.hono.util.Constants;
-import org.eclipse.hono.util.Futures;
 import org.eclipse.hono.util.MessageHelper;
 import org.eclipse.hono.util.Pair;
 import org.eclipse.hono.util.QoS;
@@ -424,15 +423,16 @@ public abstract class AbstractVertxBasedMqttProtocolAdapter<T extends MqttProtoc
     }
 
     private void closeDeviceConnectionsOnDeviceOrTenantChange(final Predicate<Device> deviceMatchPredicate, final String reason) {
+        // using intermediate list since connectedAuthenticatedDeviceEndpoints is modified in the MqttDeviceEndpoint.close() method
         final List<MqttDeviceEndpoint> deviceEndpoints = connectedAuthenticatedDeviceEndpoints.stream()
                 .filter(ep -> deviceMatchPredicate.test(ep.getAuthenticatedDevice()))
-                .collect(Collectors.toList()); // using intermediate list since connectedAuthenticatedDeviceEndpoints is modified in the close() method
+                .toList();
         deviceEndpoints.forEach(ep -> {
             // decouple the (potentially numerous) close invocations by using context.runOnContext()
-            Futures.onCurrentContextCompletionHandler(v -> {
+            getVertx().runOnContext(v -> {
                 // sendDisconnectedEvent param false here - sending an event for a deleted/disabled tenant/device would fail
                 ep.close(reason, false);
-            }).handle(null);
+            });
         });
     }
 

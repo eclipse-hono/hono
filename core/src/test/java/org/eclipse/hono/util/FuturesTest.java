@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2020, 2022 Contributors to the Eclipse Foundation
+ * Copyright (c) 2020 Contributors to the Eclipse Foundation
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information regarding copyright ownership.
@@ -13,9 +13,6 @@
 
 package org.eclipse.hono.util;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
@@ -23,13 +20,10 @@ import static org.mockito.Mockito.verify;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import io.smallrye.common.vertx.VertxContext;
 import io.vertx.core.Context;
@@ -45,76 +39,6 @@ import io.vertx.junit5.VertxTestContext;
  */
 @ExtendWith(VertxExtension.class)
 class FuturesTest {
-
-    private static final Logger LOG = LoggerFactory.getLogger(FuturesTest.class);
-
-    /**
-     * Verifies that the Future returned by the <em>create</em> method
-     * will be completed on the vert.x context it was invoked on.
-     *
-     * @param ctx The vert.x test context.
-     * @param vertx The vert.x instance.
-     */
-    @Test
-    @Timeout(value = 5, timeUnit = TimeUnit.SECONDS)
-    public void testCreateGetsCompletedOnOriginalContext(final VertxTestContext ctx, final Vertx vertx) {
-
-        final Context context = vertx.getOrCreateContext();
-        context.runOnContext(v -> {
-            LOG.trace("run on context");
-            Futures.create(() -> CompletableFuture.runAsync(() -> {
-                LOG.trace("run async");
-            })).onComplete(r -> {
-                LOG.trace("after run async");
-                ctx.verify(() -> {
-                    assertTrue(r.succeeded());
-                    assertEquals(context, vertx.getOrCreateContext());
-                });
-                ctx.completeNow();
-            });
-        });
-    }
-
-    /**
-     * Verifies that the Future returned by the <em>create</em> method
-     * won't be completed on a vert.x context if it wasn't started on one.
-     *
-     * @param ctx The vert.x test context.
-     */
-    @Test
-    @Timeout(value = 5, timeUnit = TimeUnit.SECONDS)
-    public void testCreateWithNoVertxContext(final VertxTestContext ctx) {
-
-        Futures.create(() -> CompletableFuture.runAsync(() -> {
-            LOG.trace("run async");
-        })).onComplete(r -> {
-            LOG.trace("after run async");
-            ctx.verify(() -> {
-                assertTrue(r.succeeded());
-                assertNull(Vertx.currentContext());
-            });
-            ctx.completeNow();
-        });
-    }
-
-    /**
-     * Verifies that the Future returned by the <em>create</em> method
-     * is failed if the supplied CompletableFuture failed.
-     */
-    @Test
-    @Timeout(value = 5, timeUnit = TimeUnit.SECONDS)
-    public void testCreatePropagatesFailure() {
-
-        final Exception expectedException = new Exception("expected exception");
-        Futures.create(() -> {
-            final CompletableFuture<Void> completableFuture = new CompletableFuture<>();
-            completableFuture.completeExceptionally(expectedException);
-            return completableFuture;
-        }).onComplete(r -> {
-            assertTrue(r.failed());
-            assertEquals(expectedException, r.cause());
-        });
-    }
 
     /**
      * Verifies that code is scheduled to be executed on a given Context
