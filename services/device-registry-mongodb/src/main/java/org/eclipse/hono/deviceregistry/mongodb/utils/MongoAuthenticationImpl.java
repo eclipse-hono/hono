@@ -57,7 +57,7 @@ public class MongoAuthenticationImpl implements MongoAuthentication {
     private final MongoAuthProviderOptions options;
     private final Vertx vertx;
     private final HashStrategy legacyStrategy;
-    private final String hashField;
+    private final String saltField;
 
     /**
      * Creates a new instance.
@@ -74,14 +74,14 @@ public class MongoAuthenticationImpl implements MongoAuthentication {
 
         if (options.saltField().isEmpty() && options.hashAlgorithm().isEmpty() && options.saltStyle().isEmpty()) {
             this.legacyStrategy = null;
-            this.hashField = null;
+            this.saltField = null;
         } else {
             // use legacy password hashing
             final var hashStrategy = new DefaultHashStrategy();
             hashStrategy.setAlgorithm(options.hashAlgorithm().orElse(HashAlgorithm.PBKDF2));
             hashStrategy.setSaltStyle(options.saltStyle().orElse(HashSaltStyle.COLUMN));
             this.legacyStrategy = hashStrategy;
-            this.hashField = options.saltField().orElse(MongoAuthentication.DEFAULT_SALT_FIELD);
+            this.saltField = options.saltField().orElse(MongoAuthentication.DEFAULT_SALT_FIELD);
         }
     }
 
@@ -176,7 +176,9 @@ public class MongoAuthenticationImpl implements MongoAuthentication {
         user.principal().put("amr", Collections.singletonList("pwd"));
 
         if (legacyStrategy != null) {
-            jsonObject.put("__field-salt__", hashField);
+            // these field names are defined private in MongoAuthImpl, so we
+            // needed to copy them verbatim here
+            jsonObject.put("__field-salt__", saltField);
             jsonObject.put("__field-password__", options.passwordField());
         }
         return user;

@@ -145,11 +145,11 @@
     <hono.deviceregistry.http.authConfig.salt>secret</hono.deviceregistry.http.authConfig.salt>
     <hono.deviceregistry.http.authConfig.password>sauce</hono.deviceregistry.http.authConfig.password>
     <!--
-      password hash is the (uppercase) Hex representation of the PBKDF2 SHA-512 digest of "secretsauce" (salt + password)
-      created using https://stuff.birkenstab.de/pbkdf2/
+      The PHC string containing the Base64 encoded salt and PBKDF2 SHA-512 digest of "secretsauce" (salt + password)
+      created using https://stuff.birkenstab.de/pbkdf2/ and https://tomeko.net/online_tools/hex_to_base64.php
     -->
     <hono.deviceregistry.http.authConfig.passwordHash>
-      5905BFCF36F5852A0E75B9D0727F3E26FD9701FD3C6A182F360EBD1FBFD321A8E1D7E392AEA7D8AF84B445186C86532E22D99892DE5EE95C86C0783198AA9840
+      $pbkdf2$c2VjcmV0$WQW/zzb1hSoOdbnQcn8+Jv2XAf08ahgvNg69H7/TIajh1+OSrqfYr4S0RRhshlMuItmYkt5e6VyGwHgxmKqYQA$
     </hono.deviceregistry.http.authConfig.passwordHash>
 
     <hono.mongodb.disabled>false</hono.mongodb.disabled>

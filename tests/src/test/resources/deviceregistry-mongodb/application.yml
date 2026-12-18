@@ -37,8 +37,6 @@ hono:
         collectionName: "registryusers"
         usernameField: "login"
         passwordField: "pwdHash"
-        saltField: "spice"
-        hashAlgorithm: "PBKDF2"
     svc:
       # the database that contains the device registration collection
       databaseName: "${hono.mongodb.database.name}"
