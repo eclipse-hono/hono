@@ -396,7 +396,7 @@ public final class MongoDbBasedTenantDao extends MongoDbBasedDao implements Tena
             span = NoopSpan.INSTANCE;
         }
         final Document filterDocument = Optional.ofNullable(filter)
-                .map(f -> new Document(f.getMap()))
+                .map(f -> Document.parse(f.encode()))
                 .orElseGet(Document::new);
         final var countUni = getCollection().countDocuments(filterDocument);
         return futureFromUni(countUni)
