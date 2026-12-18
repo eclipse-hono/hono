@@ -68,11 +68,11 @@ jobs:
           kafka-image-name: 'docker.io/apache/kafka:4.2.2'
           mongodb-image-name: 'mongo:8.3.17' # this is only used for running the unit tests here
 
-        # Use Quarkus JVM images: MongoDB 7.0 registry, Kafka 4.1 messaging, Command Router with data grid
+        # Use Quarkus JVM images: MongoDB 7.0 registry, Kafka 4.1 messaging, Command Router with Redis cache
         - device-registry-name: mongodb-7.0
           device-registry: mongodb
           mongodb-image-name: 'mongo:7.0.48'
-          commandrouting-cache: server
+          commandrouting-cache: redis
           messaging-type: kafka
           kafka-image-name: 'docker.io/apache/kafka:4.1.2'
 
