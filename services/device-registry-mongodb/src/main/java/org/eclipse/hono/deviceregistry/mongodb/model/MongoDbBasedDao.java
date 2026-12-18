@@ -108,7 +108,7 @@ public abstract class MongoDbBasedDao {
     protected MongoDbBasedDao(
             final Vertx vertx,
             final ReactiveMongoClient mongoClient,
-                    final String databaseName,
+            final String databaseName,
             final String collectionName,
             final Tracer tracer,
             final FieldLevelEncryption fieldLevelEncryption) {
@@ -170,8 +170,8 @@ public abstract class MongoDbBasedDao {
      *
      * @return The collection.
      */
-    protected final ReactiveMongoCollection<Document> getCollection() {
-        return mongoClient.getDatabase(databaseName).getCollection(collectionName);
+    protected final ReactiveMongoCollection<JsonObject> getCollection() {
+        return mongoClient.getDatabase(databaseName).getCollection(collectionName, JsonObject.class);
     }
 
     /**
@@ -184,13 +184,13 @@ public abstract class MongoDbBasedDao {
      */
     protected Future<Void> createIndex(
             final Document keys,
-                    final IndexOptions options) {
+            final IndexOptions options) {
 
         Objects.requireNonNull(keys);
 
         LOG.debug("creating index [collection: {}]", collectionName);
         final var createIndexResultUni = getCollection().createIndex(keys, options);
-        return Future.fromCompletionStage(createIndexResultUni.subscribeAsCompletionStage(), vertx.getOrCreateContext())
+        return futureFromUni(createIndexResultUni)
                 .recover(MongoDbBasedDao::unwrapCompletionException)
                 .onSuccess(indexName -> {
                     LOG.debug("successfully created index [collection: {}, index name: {}]", collectionName, indexName);
@@ -213,9 +213,8 @@ public abstract class MongoDbBasedDao {
 
         Objects.requireNonNull(keys);
         final BsonDocument keysDocument = keys.toBsonDocument();
-        final var currentContext = vertx.getOrCreateContext();
         final var listIndexesUni = getCollection().listIndexes().collect().asList();
-        return Future.fromCompletionStage(listIndexesUni.subscribeAsCompletionStage(), currentContext)
+        return futureFromUni(listIndexesUni)
                 .recover(MongoDbBasedDao::unwrapCompletionException)
                 .onSuccess(indexes -> {
                     if (LOG.isTraceEnabled()) {
@@ -249,7 +248,7 @@ public abstract class MongoDbBasedDao {
                 .compose(idxName -> {
                     if (idxName.isPresent()) {
                         final var dropIndexUni = getCollection().dropIndex(idxName.get());
-                        return Future.fromCompletionStage(dropIndexUni.subscribeAsCompletionStage(), currentContext)
+                        return futureFromUni(dropIndexUni)
                                 .recover(MongoDbBasedDao::unwrapCompletionException)
                                 .onSuccess(ok -> {
                                     LOG.debug("successfully dropped index [collection: {}, index: {}]",
@@ -300,7 +299,7 @@ public abstract class MongoDbBasedDao {
             final int pageOffset,
             final Document filterDocument,
             final Document sortDocument,
-            final Function<Document, List<T>> resultMapper) {
+            final Function<JsonObject, List<T>> resultMapper) {
 
         if (pageSize <= 0) {
             throw new IllegalArgumentException("page size must be a positive integer");
@@ -322,19 +321,18 @@ public abstract class MongoDbBasedDao {
                     System.lineSeparator(), queryObject.encodePrettily());
         }
 
-        final Uni<Document> searchResultUni = getCollection().aggregate(aggregationPipelineQuery).toUni();
-        return Future.fromCompletionStage(searchResultUni.subscribeAsCompletionStage(), vertx.getOrCreateContext())
+        final Uni<JsonObject> searchResultUni = getCollection().aggregate(aggregationPipelineQuery).toUni();
+        return futureFromUni(searchResultUni)
                 .recover(MongoDbBasedDao::unwrapCompletionException)
                 .onSuccess(searchResult -> {
                     if (LOG.isTraceEnabled()) {
-                        final var searchResultObject = new JsonObject(searchResult);
-                        LOG.trace("search result:{}{}", System.lineSeparator(), searchResultObject.encodePrettily());
+                        LOG.trace("search result:{}{}", System.lineSeparator(), searchResult.encodePrettily());
                     }
                 })
-                .map(result -> Optional.ofNullable(result.getInteger(RegistryManagementConstants.FIELD_RESULT_SET_SIZE))
+                .map(searchResult -> Optional.ofNullable(searchResult.getInteger(RegistryManagementConstants.FIELD_RESULT_SET_SIZE))
                         .filter(total -> total > 0)
                         // if no resources are found then return 404, else the result
-                        .map(total -> new SearchResult<>(total, resultMapper.apply(result)))
+                        .map(total -> new SearchResult<>(total, resultMapper.apply(searchResult)))
                         .orElseThrow(() -> new ClientErrorException(HttpURLConnection.HTTP_NOT_FOUND)))
                 .recover(this::mapError);
     }

@@ -18,9 +18,12 @@ import org.eclipse.hono.deviceregistry.mongodb.config.MongoDbBasedTenantsConfigP
 import org.eclipse.hono.deviceregistry.mongodb.model.MongoDbBasedCredentialsDao;
 import org.eclipse.hono.deviceregistry.mongodb.model.MongoDbBasedDeviceDao;
 import org.eclipse.hono.deviceregistry.mongodb.model.MongoDbBasedTenantDao;
+import org.eclipse.hono.deviceregistry.mongodb.utils.CodecRegistryCustomizer;
 import org.testcontainers.containers.MongoDBContainer;
 import org.testcontainers.utility.DockerImageName;
 
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
 import com.mongodb.reactivestreams.client.MongoClients;
 
 import io.quarkus.mongodb.impl.ReactiveMongoClientImpl;
@@ -43,7 +46,11 @@ public final class MongoDbTestUtils {
                 .parse(MONGO_DB_IMAGE_NAME)
                 .asCompatibleSubstituteFor("mongo"));
         MONGO_DB_CONTAINER.start();
-        final var mongoClient = MongoClients.create(MONGO_DB_CONTAINER.getReplicaSetUrl(MONGO_DB_NAME));
+        final var clientSettingsBuilder = MongoClientSettings.builder()
+            .applyConnectionString(new ConnectionString(MONGO_DB_CONTAINER.getReplicaSetUrl(MONGO_DB_NAME)));
+        final var clientSettings = new CodecRegistryCustomizer().customize(clientSettingsBuilder)
+            .build();
+        final var mongoClient = MongoClients.create(clientSettings);
         MONGO_CLIENT = new ReactiveMongoClientImpl(mongoClient);
     }
 

@@ -266,3 +266,4 @@ public class MongoDbBasedRegistrationServiceTest implements AbstractRegistration
             .onComplete(ctx.succeedingThenComplete());
     }
 }
+

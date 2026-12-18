@@ -69,12 +69,15 @@
     <dependency>
       <groupId>io.vertx</groupId>
       <artifactId>vertx-auth-mongo</artifactId>
-      <exclusions>
-        <exclusion>
-          <groupId>io.vertx</groupId>
-          <artifactId>vertx-mongo-client</artifactId>
-        </exclusion>
-      </exclusions>
+    </dependency>
+    <!--
+      We only use the io.vertx.ext.mongo.impl.codec.json.JsonObjectCodec
+      from this dependency, which provides support for encoding and decoding
+      vert.x JsonObject instances to and from MongoDB BSON documents.
+    -->
+    <dependency>
+      <groupId>io.vertx</groupId>
+      <artifactId>vertx-mongo-client</artifactId>
     </dependency>
 
     <!-- testing -->

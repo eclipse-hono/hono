@@ -187,8 +187,7 @@ public final class MongoDbBasedDeviceDao extends MongoDbBasedDao implements Devi
                 .withTag(TracingHelper.TAG_DEVICE_ID, deviceConfig.getDeviceId())
                 .start();
 
-        final Document deviceConfigDocument = new Document(JsonObject.mapFrom(deviceConfig).getMap());
-        final var insertUni = getCollection().insertOne(deviceConfigDocument);
+        final var insertUni = getCollection().insertOne(JsonObject.mapFrom(deviceConfig));
 
         return futureFromUni(insertUni)
                 .map(success -> {
@@ -242,17 +241,16 @@ public final class MongoDbBasedDeviceDao extends MongoDbBasedDao implements Devi
                 .withDeviceId(deviceId)
                 .document();
 
-        final Uni<Document> findUni = getCollection().find(findDeviceQuery).toUni();
+        final var findUni = getCollection().find(findDeviceQuery).toUni();
         return futureFromUni(findUni)
                 .map(result -> {
                     if (result == null) {
                         throw new ClientErrorException(tenantId, HttpURLConnection.HTTP_NOT_FOUND, "device not found");
                     } else {
-                        final var deviceJson = new JsonObject(result);
                         if (LOG.isTraceEnabled()) {
-                            LOG.trace("device data from collection;{}{}", System.lineSeparator(), deviceJson.encodePrettily());
+                            LOG.trace("device data from collection;{}{}", System.lineSeparator(), result.encodePrettily());
                         }
-                        return deviceJson.mapTo(DeviceDto.class);
+                        return result.mapTo(DeviceDto.class);
                     }
                 })
                 .onFailure(t -> logError(span, "error retrieving device", t, tenantId, deviceId))
@@ -290,7 +288,7 @@ public final class MongoDbBasedDeviceDao extends MongoDbBasedDao implements Devi
         final FindOptions findOptions = new FindOptions()
                 .projection(new Document(RequestResponseApiConstants.FIELD_PAYLOAD_DEVICE_ID, true).append("_id", false));
 
-        final Uni<List<Document>> findUni = getCollection().find(resolveGroupMembersQuery, findOptions).collect().asList();
+        final Uni<List<JsonObject>> findUni = getCollection().find(resolveGroupMembersQuery, findOptions).collect().asList();
 
         return futureFromUni(findUni)
                 .map(documents -> {
@@ -373,18 +371,19 @@ public final class MongoDbBasedDeviceDao extends MongoDbBasedDao implements Devi
                 .onComplete(r -> span.finish());
     }
 
-    private static List<DeviceWithId> getDevicesWithId(final Document searchResult) {
-        return Optional.ofNullable(searchResult.getList(RegistryManagementConstants.FIELD_RESULT_SET_PAGE, Document.class))
+    private static List<DeviceWithId> getDevicesWithId(final JsonObject searchResult) {
+        return Optional.ofNullable(searchResult.getJsonArray(RegistryManagementConstants.FIELD_RESULT_SET_PAGE))
                 .map(devices -> devices.stream()
-                        .map(JsonObject::new)
-                        .peek(json -> {
-                            if (LOG.isDebugEnabled()) {
-                                LOG.debug("document from collection:{}{}", System.lineSeparator(), json.encodePrettily());
-                            }
-                        })
-                        .map(json -> json.mapTo(DeviceDto.class))
-                        .map(deviceDto -> DeviceWithId.from(deviceDto.getDeviceId(), deviceDto.getData()))
-                        .toList())
+                    .filter(JsonObject.class::isInstance)
+                    .map(JsonObject.class::cast)
+                    .peek(json -> {
+                        if (LOG.isDebugEnabled()) {
+                            LOG.debug("document from collection:{}{}", System.lineSeparator(), json.encodePrettily());
+                        }
+                    })
+                    .map(json -> json.mapTo(DeviceDto.class))
+                    .map(deviceDto -> DeviceWithId.from(deviceDto.getDeviceId(), deviceDto.getData()))
+                    .toList())
                 .orElseGet(List::of);
     }
 
@@ -419,8 +418,8 @@ public final class MongoDbBasedDeviceDao extends MongoDbBasedDao implements Devi
         }
 
         final var replaceResultUni = getCollection().findOneAndReplace(
-                            updateDeviceQuery,
-            new Document(deviceConfigJson.getMap()),
+            updateDeviceQuery,
+            deviceConfigJson,
             new FindOneAndReplaceOptions().returnDocument(ReturnDocument.AFTER));
 
         return futureFromUni(replaceResultUni)

@@ -16,6 +16,7 @@ package org.eclipse.hono.deviceregistry.mongodb.model;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -47,6 +48,7 @@ import io.quarkus.mongodb.reactive.ReactiveMongoCollection;
 import io.quarkus.mongodb.reactive.ReactiveMongoDatabase;
 import io.smallrye.mutiny.Uni;
 import io.vertx.core.Vertx;
+import io.vertx.core.json.JsonObject;
 import io.vertx.junit5.Timeout;
 import io.vertx.junit5.VertxExtension;
 import io.vertx.junit5.VertxTestContext;
@@ -65,7 +67,7 @@ public class MongoDbBasedDeviceDaoTest {
     @Mock
     private ReactiveMongoDatabase mongoDatabase;
     @Mock
-    private ReactiveMongoCollection<Document> deviceCollection;
+    private ReactiveMongoCollection<JsonObject> deviceCollection;
     private MongoDbBasedDeviceDao dao;
 
     /**
@@ -75,7 +77,7 @@ public class MongoDbBasedDeviceDaoTest {
      */
     @BeforeEach
     void setUp(final Vertx vertx) {
-        when(mongoDatabase.getCollection(anyString())).thenReturn(deviceCollection);
+        when(mongoDatabase.getCollection(anyString(), eq(JsonObject.class))).thenReturn(deviceCollection);
         when(mongoClient.getDatabase(anyString())).thenReturn(mongoDatabase);
 
         final var properties = new MongoDbBasedRegistrationConfigProperties();
@@ -101,7 +103,7 @@ public class MongoDbBasedDeviceDaoTest {
         when(insertResultUni.subscribeAsCompletionStage())
                 .thenReturn(CompletableFuture.completedFuture(insertOneResult));
 
-        when(deviceCollection.insertOne(any(Document.class))).thenReturn(insertResultUni);
+        when(deviceCollection.insertOne(any(JsonObject.class))).thenReturn(insertResultUni);
 
         final var dto = DeviceDto.forCreation(DeviceDto::new, "tenantId", "deviceId", new Device(), "initial-version");
 
@@ -109,10 +111,10 @@ public class MongoDbBasedDeviceDaoTest {
             .onComplete(ctx.succeeding(version -> {
                 ctx.verify(() -> {
                     assertThat(version).isEqualTo("initial-version");
-                    final var document = ArgumentCaptor.forClass(Document.class);
-                    verify(deviceCollection).insertOne(document.capture());
+                    final var json = ArgumentCaptor.forClass(JsonObject.class);
+                    verify(deviceCollection).insertOne(json.capture());
                     MongoDbBasedTenantDaoTest.assertCreationDocumentContainsStatusProperties(
-                            document.getValue(),
+                            json.getValue(),
                             "initial-version");
                 });
                 ctx.completeNow();
@@ -127,7 +129,7 @@ public class MongoDbBasedDeviceDaoTest {
      * @param findAndUpdateResultUni The mocked Uni representing the asynchronous find and update operation.
      */
     @Test
-    public void testUpdateSetsLastUpdate(final VertxTestContext ctx, @Mock final Uni<Document> findAndUpdateResultUni) {
+    public void testUpdateSetsLastUpdate(final VertxTestContext ctx, @Mock final Uni<JsonObject> findAndUpdateResultUni) {
 
         final var existingRecord = DeviceDto.forRead(
                 DeviceDto::new,
@@ -140,12 +142,12 @@ public class MongoDbBasedDeviceDaoTest {
                 null,
                 "initial-version");
 
-        final var updateResult = new Document(DeviceDto.FIELD_VERSION, "new-version");
+        final var updateResult = JsonObject.of(DeviceDto.FIELD_VERSION, "new-version");
 
         when(findAndUpdateResultUni.subscribeAsCompletionStage())
                 .thenReturn(CompletableFuture.completedFuture(updateResult));
 
-        when(deviceCollection.findOneAndReplace(any(Document.class), any(Document.class),
+        when(deviceCollection.findOneAndReplace(any(Document.class), any(JsonObject.class),
                 any(FindOneAndReplaceOptions.class))).thenReturn(findAndUpdateResultUni);
 
         final var dto = DeviceDto.forUpdate(() -> existingRecord, "tenantId", "deviceId", new Device(), "new-version");
@@ -153,18 +155,17 @@ public class MongoDbBasedDeviceDaoTest {
         dao.update(dto, Optional.of(existingRecord.getVersion()), NoopSpan.INSTANCE.context())
             .onComplete(ctx.succeeding(newVersion -> {
                 ctx.verify(() -> {
-                    final var document = ArgumentCaptor.forClass(Document.class);
+                    final var json = ArgumentCaptor.forClass(JsonObject.class);
                     verify(deviceCollection).findOneAndReplace(
-                                any(Document.class),
-                            document.capture(),
-                                any(FindOneAndReplaceOptions.class));
+                            any(Document.class),
+                            json.capture(),
+                            any(FindOneAndReplaceOptions.class));
                     MongoDbBasedTenantDaoTest.assertUpdateDocumentContainsStatusProperties(
-                            document.getValue(),
+                            json.getValue(),
                             "new-version",
                             existingRecord.getCreationTime());
                 });
                 ctx.completeNow();
             }));
     }
-
 }

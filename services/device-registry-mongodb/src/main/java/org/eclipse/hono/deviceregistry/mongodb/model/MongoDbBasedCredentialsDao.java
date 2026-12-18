@@ -198,7 +198,7 @@ public final class MongoDbBasedCredentialsDao extends MongoDbBasedDao implements
                     System.lineSeparator(), credentialsJson.encodePrettily());
         }
 
-        final var insertUni = getCollection().insertOne(new Document(credentialsJson.getMap()));
+        final var insertUni = getCollection().insertOne(credentialsJson);
         return futureFromUni(insertUni)
                 .map(added -> {
                     span.log("successfully added credentials");
@@ -256,12 +256,11 @@ public final class MongoDbBasedCredentialsDao extends MongoDbBasedDao implements
                                 HttpURLConnection.HTTP_NOT_FOUND,
                                 "no matching credentials on record");
                     } else {
-                        final var resultJson = new JsonObject(result);
                         if (LOG.isTraceEnabled()) {
                             LOG.trace("credentials data from collection:{}{}",
-                                    System.lineSeparator(), resultJson.encodePrettily());
+                                    System.lineSeparator(), result.encodePrettily());
                         }
-                        final var dto = resultJson.mapTo(CredentialsDto.class);
+                        final var dto = result.mapTo(CredentialsDto.class);
                         dto.getCredentials().stream().forEach(cred -> cred.decryptFields(fieldLevelEncryption));
                         return dto;
                     }
@@ -309,12 +308,11 @@ public final class MongoDbBasedCredentialsDao extends MongoDbBasedDao implements
                                 HttpURLConnection.HTTP_NOT_FOUND,
                                 "no matching credentials on record");
                     } else {
-                        final var resultJson = new JsonObject(result);
                         if (LOG.isTraceEnabled()) {
                             LOG.trace("credentials data from collection:{}{}",
-                                    System.lineSeparator(), resultJson.encodePrettily());
+                                    System.lineSeparator(), result.encodePrettily());
                         }
-                        final var dto = resultJson.mapTo(CredentialsDto.class);
+                        final var dto = result.mapTo(CredentialsDto.class);
                         dto.getCredentials().stream().forEach(cred -> cred.decryptFields(fieldLevelEncryption));
                         return dto;
                     }
@@ -360,7 +358,7 @@ public final class MongoDbBasedCredentialsDao extends MongoDbBasedDao implements
 
         final var replaceUni = getCollection().findOneAndReplace(
                 replaceCredentialsQuery,
-                new Document(credentialsJson.getMap()),
+                credentialsJson,
                 new FindOneAndReplaceOptions().returnDocument(ReturnDocument.AFTER));
         return futureFromUni(replaceUni)
                 .compose(result -> {
@@ -375,8 +373,7 @@ public final class MongoDbBasedCredentialsDao extends MongoDbBasedDao implements
                                 credentials.getTenantId(), credentials.getDeviceId());
                         span.log("successfully updated credentials");
                         if (LOG.isTraceEnabled()) {
-                                final var resultJson = new JsonObject(result);
-                            LOG.trace("new document in DB:{}{}", System.lineSeparator(), resultJson.encodePrettily());
+                            LOG.trace("new document in DB:{}{}", System.lineSeparator(), result.encodePrettily());
                         }
                         return Future.succeededFuture(result.getString(BaseDto.FIELD_VERSION));
                     }

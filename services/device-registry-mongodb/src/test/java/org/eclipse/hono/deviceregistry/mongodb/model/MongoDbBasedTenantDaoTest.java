@@ -75,7 +75,7 @@ public class MongoDbBasedTenantDaoTest {
     @Mock
     private ReactiveMongoDatabase mongoDatabase;
     @Mock
-    private ReactiveMongoCollection<Document> tenantCollection;
+    private ReactiveMongoCollection<JsonObject> tenantCollection;
     private MongoDbBasedTenantDao dao;
 
     /**
@@ -85,7 +85,7 @@ public class MongoDbBasedTenantDaoTest {
      */
     @BeforeEach
     void setUp(final Vertx vertx) {
-        when(mongoDatabase.getCollection(anyString())).thenReturn(tenantCollection);
+        when(mongoDatabase.getCollection(anyString(), eq(JsonObject.class))).thenReturn(tenantCollection);
         when(mongoClient.getDatabase(anyString())).thenReturn(mongoDatabase);
 
         final var properties = new MongoDbBasedTenantsConfigProperties();
@@ -106,10 +106,9 @@ public class MongoDbBasedTenantDaoTest {
      * @throws AssertionError if a check fails.
      */
     static void assertCreationDocumentContainsStatusProperties(
-            final Document document,
+            final JsonObject jsonObject,
             final String expectedVersion) {
 
-        final var jsonObject = new JsonObject(document);
         assertWithMessage("newly created document resource version")
                 .that(jsonObject.getString(BaseDto.FIELD_VERSION))
                 .isEqualTo(expectedVersion);
@@ -130,11 +129,10 @@ public class MongoDbBasedTenantDaoTest {
      * @throws AssertionError if a check fails.
      */
     static void assertUpdateDocumentContainsStatusProperties(
-            final Document document,
+            final JsonObject jsonObject,
             final String newResourceVersion,
             final Instant originalCreationTime) {
 
-        final var jsonObject = new JsonObject(document);
         assertWithMessage("updated document resource version")
                 .that(jsonObject.getString(BaseDto.FIELD_VERSION))
                 .isEqualTo(newResourceVersion);
@@ -158,7 +156,7 @@ public class MongoDbBasedTenantDaoTest {
 
         when(insertResultUni.subscribeAsCompletionStage()).thenReturn(CompletableFuture.completedFuture(insertOneResult));
 
-        when(tenantCollection.insertOne(any(Document.class))).thenReturn(insertResultUni);
+        when(tenantCollection.insertOne(any(JsonObject.class))).thenReturn(insertResultUni);
 
         final var dto = TenantDto.forCreation("tenantId", new Tenant(), "initial-version");
 
@@ -166,10 +164,10 @@ public class MongoDbBasedTenantDaoTest {
             .onComplete(ctx.succeeding(version -> {
                 ctx.verify(() -> {
                     assertThat(version).isEqualTo("initial-version");
-                        final var document = ArgumentCaptor.forClass(Document.class);
-                        verify(tenantCollection).insertOne(document.capture());
+                    final var json = ArgumentCaptor.forClass(JsonObject.class);
+                    verify(tenantCollection).insertOne(json.capture());
                     MongoDbBasedTenantDaoTest.assertCreationDocumentContainsStatusProperties(
-                            document.getValue(),
+                            json.getValue(),
                             "initial-version");
                 });
                 ctx.completeNow();
@@ -184,7 +182,7 @@ public class MongoDbBasedTenantDaoTest {
      * @param findAndUpdateResultUni The mocked Uni representing the asynchronous find and update operation.
      */
     @Test
-    public void testUpdateSetsLastUpdate(final VertxTestContext ctx, @Mock final Uni<Document> findAndUpdateResultUni) {
+    public void testUpdateSetsLastUpdate(final VertxTestContext ctx, @Mock final Uni<JsonObject> findAndUpdateResultUni) {
 
         final var existingRecord = TenantDto.forRead(
                 "tenantId",
@@ -193,12 +191,12 @@ public class MongoDbBasedTenantDaoTest {
                 null,
                 "initial-version");
 
-        final var updateResult = new Document(TenantDto.FIELD_VERSION, "new-version");
+        final var updateResult = JsonObject.of(TenantDto.FIELD_VERSION, "new-version");
 
         when(findAndUpdateResultUni.subscribeAsCompletionStage())
                 .thenReturn(CompletableFuture.completedFuture(updateResult));
 
-        when(tenantCollection.findOneAndReplace(any(Document.class), any(Document.class),
+        when(tenantCollection.findOneAndReplace(any(Document.class), any(JsonObject.class),
                 any(FindOneAndReplaceOptions.class))).thenReturn(findAndUpdateResultUni);
 
         final var dto = TenantDto.forUpdate(() -> existingRecord, new Tenant(), "new-version");
@@ -207,13 +205,13 @@ public class MongoDbBasedTenantDaoTest {
             .onComplete(ctx.succeeding(newVersion -> {
                 ctx.verify(() -> {
                     assertThat(newVersion).isEqualTo("new-version");
-                                final var document = ArgumentCaptor.forClass(Document.class);
-                                verify(tenantCollection).findOneAndReplace(
-                                    any(Document.class),
-                            document.capture(),
-                                    any(FindOneAndReplaceOptions.class));
+                    final var json = ArgumentCaptor.forClass(JsonObject.class);
+                    verify(tenantCollection).findOneAndReplace(
+                        any(Document.class),
+                        json.capture(),
+                        any(FindOneAndReplaceOptions.class));
                     MongoDbBasedTenantDaoTest.assertUpdateDocumentContainsStatusProperties(
-                            document.getValue(),
+                            json.getValue(),
                             "new-version",
                             existingRecord.getCreationTime());
                 });

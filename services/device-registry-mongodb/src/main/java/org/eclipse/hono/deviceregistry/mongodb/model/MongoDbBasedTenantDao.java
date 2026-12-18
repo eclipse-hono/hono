@@ -192,7 +192,7 @@ public final class MongoDbBasedTenantDao extends MongoDbBasedDao implements Tena
         }
 
         return validateTrustAnchors(tenantConfig, span)
-                .compose(ok -> futureFromUni(getCollection().insertOne(new Document(newTenantDtoJson.getMap()))))
+                .compose(ok -> futureFromUni(getCollection().insertOne(newTenantDtoJson)))
                 .map(tenantObjectIdResult -> {
                     LOG.debug("successfully created tenant [tenant-id: {}, version: {}]",
                             tenantConfig.getTenantId(), tenantConfig.getVersion());
@@ -259,22 +259,20 @@ public final class MongoDbBasedTenantDao extends MongoDbBasedDao implements Tena
         final var findUni = getCollection().find(queryBuilder.document()).toUni();
 
         return futureFromUni(findUni)
-            .map(tenantJsonResult -> {
-                if (tenantJsonResult == null) {
-                        throw new ClientErrorException(tenantId, HttpURLConnection.HTTP_NOT_FOUND,
-                                "no such tenant");
+            .map(tenantJson -> {
+                if (tenantJson == null) {
+                    throw new ClientErrorException(tenantId, HttpURLConnection.HTTP_NOT_FOUND,
+                            "no such tenant");
                 } else {
-                        final JsonObject tenantJson = new JsonObject(tenantJsonResult);
                     if (LOG.isTraceEnabled()) {
                             LOG.trace("tenant from collection:{}{}", System.lineSeparator(),
                                     tenantJson.encodePrettily());
                     }
-                        return TenantDto.forRead(tenantJson.getString(Constants.JSON_FIELD_TENANT_ID),
-                                tenantJson.getJsonObject(TenantDto.FIELD_TENANT)
-                                        .mapTo(Tenant.class),
-                                tenantJson.getInstant(BaseDto.FIELD_CREATED),
-                                tenantJson.getInstant(BaseDto.FIELD_UPDATED_ON),
-                                tenantJson.getString(BaseDto.FIELD_VERSION));
+                    return TenantDto.forRead(tenantJson.getString(Constants.JSON_FIELD_TENANT_ID),
+                            tenantJson.getJsonObject(TenantDto.FIELD_TENANT).mapTo(Tenant.class),
+                            tenantJson.getInstant(BaseDto.FIELD_CREATED),
+                            tenantJson.getInstant(BaseDto.FIELD_UPDATED_ON),
+                            tenantJson.getString(BaseDto.FIELD_VERSION));
                 }
             })
             .onFailure(t -> logError(span, "error retrieving tenant", t, tenantId, null))
@@ -304,23 +302,20 @@ public final class MongoDbBasedTenantDao extends MongoDbBasedDao implements Tena
         return futureFromUni(searchResultUni)
             .map(matchingDocuments -> {
                 if (matchingDocuments.isEmpty()) {
-                                LOG.debug("could not find tenant with matching trust anchor [subject DN: {}]",
-                                        dn);
+                    LOG.debug("could not find tenant with matching trust anchor [subject DN: {}]", dn);
                     throw new ClientErrorException(
                             HttpURLConnection.HTTP_NOT_FOUND,
                             "no such tenant");
                 } else if (matchingDocuments.size() == 1) {
-                                final JsonObject tenantJsonResult = new JsonObject(matchingDocuments.get(0));
-                                return TenantDto.forRead(
-                                        tenantJsonResult.getString(Constants.JSON_FIELD_TENANT_ID),
-                                        tenantJsonResult.getJsonObject(TenantDto.FIELD_TENANT)
-                                                .mapTo(Tenant.class),
-                            tenantJsonResult.getInstant(BaseDto.FIELD_CREATED),
-                            tenantJsonResult.getInstant(BaseDto.FIELD_UPDATED_ON),
-                            tenantJsonResult.getString(BaseDto.FIELD_VERSION));
+                    final JsonObject tenantJson = matchingDocuments.get(0);
+                    return TenantDto.forRead(
+                            tenantJson.getString(Constants.JSON_FIELD_TENANT_ID),
+                            tenantJson.getJsonObject(TenantDto.FIELD_TENANT).mapTo(Tenant.class),
+                            tenantJson.getInstant(BaseDto.FIELD_CREATED),
+                            tenantJson.getInstant(BaseDto.FIELD_UPDATED_ON),
+                            tenantJson.getString(BaseDto.FIELD_VERSION));
                 } else {
-                                LOG.debug("found multiple tenants with matching trust anchor [subject DN: {}]",
-                                        dn);
+                    LOG.debug("found multiple tenants with matching trust anchor [subject DN: {}]", dn);
                     throw new ClientErrorException(
                             HttpURLConnection.HTTP_NOT_FOUND,
                             "found multiple tenants with matching trust anchor");
@@ -355,11 +350,10 @@ public final class MongoDbBasedTenantDao extends MongoDbBasedDao implements Tena
                 .document();
 
         return validateTrustAnchors(newTenantConfig, span)
-                .compose(ok -> futureFromUni(getCollection()
-                        .findOneAndReplace(
+                .compose(ok -> futureFromUni(getCollection().findOneAndReplace(
                         updateTenantQuery,
-                                new Document(JsonObject.mapFrom(newTenantConfig).getMap()),
-                                new FindOneAndReplaceOptions().returnDocument(ReturnDocument.AFTER))))
+                        JsonObject.mapFrom(newTenantConfig),
+                        new FindOneAndReplaceOptions().returnDocument(ReturnDocument.AFTER))))
                 .compose(updateResult -> {
                     if (updateResult == null) {
                         return MongoDbBasedDao.checkForVersionMismatchAndFail(newTenantConfig.getTenantId(),
@@ -493,15 +487,15 @@ public final class MongoDbBasedTenantDao extends MongoDbBasedDao implements Tena
             .onComplete(r -> span.finish());
     }
 
-    private static List<TenantWithId> getTenantsWithId(final Document searchResult) {
+    private static List<TenantWithId> getTenantsWithId(final JsonObject searchResult) {
         return Optional
-                .ofNullable(searchResult.getList(RegistryManagementConstants.FIELD_RESULT_SET_PAGE,
-                        Document.class))
+                .ofNullable(searchResult.getJsonArray(RegistryManagementConstants.FIELD_RESULT_SET_PAGE))
                 .map(tenants -> tenants.stream()
-                        .map(JsonObject::new)
-                        .map(json -> json.mapTo(TenantDto.class))
-                        .map(tenantDto -> TenantWithId.from(tenantDto.getTenantId(), tenantDto.getData()))
-                        .toList())
+                    .filter(JsonObject.class::isInstance)
+                    .map(JsonObject.class::cast)
+                    .map(json -> json.mapTo(TenantDto.class))
+                    .map(tenantDto -> TenantWithId.from(tenantDto.getTenantId(), tenantDto.getData()))
+                    .toList())
                 .orElseGet(ArrayList::new);
     }
 

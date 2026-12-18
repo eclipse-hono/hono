@@ -16,6 +16,7 @@ package org.eclipse.hono.deviceregistry.mongodb.model;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -47,6 +48,7 @@ import io.quarkus.mongodb.reactive.ReactiveMongoCollection;
 import io.quarkus.mongodb.reactive.ReactiveMongoDatabase;
 import io.smallrye.mutiny.Uni;
 import io.vertx.core.Vertx;
+import io.vertx.core.json.JsonObject;
 import io.vertx.junit5.Timeout;
 import io.vertx.junit5.VertxExtension;
 import io.vertx.junit5.VertxTestContext;
@@ -66,7 +68,7 @@ public class MongoDbBasedCredentialsDaoTest {
     @Mock
     private ReactiveMongoDatabase mongoDatabase;
     @Mock
-    private ReactiveMongoCollection<Document> credentialsCollection;
+    private ReactiveMongoCollection<JsonObject> credentialsCollection;
     private MongoDbBasedCredentialsDao dao;
 
     /**
@@ -76,7 +78,7 @@ public class MongoDbBasedCredentialsDaoTest {
      */
     @BeforeEach
     void setUp(final Vertx vertx) {
-        when(mongoDatabase.getCollection(anyString())).thenReturn(credentialsCollection);
+        when(mongoDatabase.getCollection(anyString(), eq(JsonObject.class))).thenReturn(credentialsCollection);
         when(mongoClient.getDatabase(anyString())).thenReturn(mongoDatabase);
 
         final var properties = new MongoDbBasedCredentialsConfigProperties();
@@ -103,7 +105,7 @@ public class MongoDbBasedCredentialsDaoTest {
         when(insertResultUni.subscribeAsCompletionStage())
                 .thenReturn(CompletableFuture.completedFuture(insertOneResult));
 
-        when(credentialsCollection.insertOne(any(Document.class))).thenReturn(insertResultUni);
+        when(credentialsCollection.insertOne(any(JsonObject.class))).thenReturn(insertResultUni);
 
         final var dto = CredentialsDto.forCreation("tenantId", "deviceId", List.of(), "initial-version");
 
@@ -111,10 +113,10 @@ public class MongoDbBasedCredentialsDaoTest {
             .onComplete(ctx.succeeding(version -> {
                 ctx.verify(() -> {
                     assertThat(version).isEqualTo("initial-version");
-                    final var document = ArgumentCaptor.forClass(Document.class);
-                    verify(credentialsCollection).insertOne(document.capture());
+                    final var json = ArgumentCaptor.forClass(JsonObject.class);
+                    verify(credentialsCollection).insertOne(json.capture());
                     MongoDbBasedTenantDaoTest.assertCreationDocumentContainsStatusProperties(
-                            document.getValue(),
+                            json.getValue(),
                             "initial-version");
                 });
                 ctx.completeNow();
@@ -129,7 +131,7 @@ public class MongoDbBasedCredentialsDaoTest {
      * @param findAndUpdateResultUni The mocked Uni representing the asynchronous find and update operation.
      */
     @Test
-    public void testUpdateSetsLastUpdate(final VertxTestContext ctx, @Mock final Uni<Document> findAndUpdateResultUni) {
+    public void testUpdateSetsLastUpdate(final VertxTestContext ctx, @Mock final Uni<JsonObject> findAndUpdateResultUni) {
 
         final var existingRecord = CredentialsDto.forRead(
                 "tenantId",
@@ -139,12 +141,12 @@ public class MongoDbBasedCredentialsDaoTest {
                 null,
                 "initial-version");
 
-        final var updateResult = new Document(CredentialsDto.FIELD_VERSION, "new-version");
+        final var updateResult = JsonObject.of(CredentialsDto.FIELD_VERSION, "new-version");
 
         when(findAndUpdateResultUni.subscribeAsCompletionStage())
                 .thenReturn(CompletableFuture.completedFuture(updateResult));
 
-        when(credentialsCollection.findOneAndReplace(any(Document.class), any(Document.class),
+        when(credentialsCollection.findOneAndReplace(any(Document.class), any(JsonObject.class),
                 any(FindOneAndReplaceOptions.class))).thenReturn(findAndUpdateResultUni);
 
         final var dto = CredentialsDto.forUpdate(() -> existingRecord, List.of(), "new-version");
@@ -152,13 +154,13 @@ public class MongoDbBasedCredentialsDaoTest {
         dao.update(dto, Optional.of(existingRecord.getVersion()), NoopSpan.INSTANCE.context())
             .onComplete(ctx.succeeding(newVersion -> {
                 ctx.verify(() -> {
-                    final var document = ArgumentCaptor.forClass(Document.class);
+                    final var json = ArgumentCaptor.forClass(JsonObject.class);
                     verify(credentialsCollection).findOneAndReplace(
                             any(Document.class),
-                            document.capture(),
+                            json.capture(),
                             any(FindOneAndReplaceOptions.class));
                     MongoDbBasedTenantDaoTest.assertUpdateDocumentContainsStatusProperties(
-                            document.getValue(),
+                            json.getValue(),
                             "new-version",
                             existingRecord.getCreationTime());
                 });
