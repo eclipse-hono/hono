@@ -32,6 +32,7 @@ import io.vertx.core.Vertx;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.auth.HashingStrategy;
 import io.vertx.ext.auth.User;
+import io.vertx.ext.auth.authentication.CredentialValidationException;
 import io.vertx.ext.auth.authentication.Credentials;
 import io.vertx.ext.auth.authentication.UsernamePasswordCredentials;
 import io.vertx.ext.auth.mongo.HashAlgorithm;
@@ -93,8 +94,8 @@ public class MongoAuthenticationImpl implements MongoAuthentication {
     public Future<User> authenticate(final JsonObject credentials) {
         return authenticate(
                 new UsernamePasswordCredentials(
-                        credentials.getString(options.usernameField()),
-                        credentials.getString(options.passwordField())));
+                        credentials.getString(MongoAuthentication.DEFAULT_CREDENTIAL_USERNAME_FIELD),
+                        credentials.getString(MongoAuthentication.DEFAULT_CREDENTIAL_PASSWORD_FIELD)));
     }
 
     @Override
@@ -104,21 +105,21 @@ public class MongoAuthenticationImpl implements MongoAuthentication {
             return Future.failedFuture("Credentials must be set for authentication.");
         }
 
-        final UsernamePasswordCredentials authInfo;
+        if (credentials instanceof UsernamePasswordCredentials authInfo) {
+            try {
+                authInfo.checkValid(null);
+            } catch (CredentialValidationException e) {
+                return Future.failedFuture(e);
+            }
+            final AuthToken token = new AuthToken(authInfo.getUsername(), authInfo.getPassword());
 
-        try {
-            authInfo = (UsernamePasswordCredentials) credentials;
-            authInfo.checkValid(null);
-        } catch (RuntimeException e) {
-            return Future.failedFuture(e);
+            final var query = createQuery(authInfo.getUsername());
+            final Uni<List<Document>> findUni = getCollection().find(query).collect().asList();
+            return Future.fromCompletionStage(findUni.subscribeAsCompletionStage(), vertx.getOrCreateContext())
+                    .compose(rows -> handleSelection(rows, token));
+        } else {
+            return Future.failedFuture("Unsupported credentials type: " + credentials.getClass().getName());
         }
-
-        final AuthToken token = new AuthToken(authInfo.getUsername(), authInfo.getPassword());
-
-        final var query = createQuery(authInfo.getUsername());
-        final Uni<List<Document>> findUni = getCollection().find(query).collect().asList();
-        return Future.fromCompletionStage(findUni.subscribeAsCompletionStage(), vertx.getOrCreateContext())
-                .compose(rows -> handleSelection(rows, token));
     }
 
     /**
