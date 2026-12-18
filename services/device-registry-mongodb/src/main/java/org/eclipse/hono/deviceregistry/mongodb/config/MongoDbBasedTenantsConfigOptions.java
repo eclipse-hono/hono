@@ -36,6 +36,13 @@ public interface MongoDbBasedTenantsConfigOptions {
     int cacheMaxAge();
 
     /**
+     * Gets the name of the database to store tenant information in.
+     *
+     * @return The name.
+     */
+    String databaseName();
+
+    /**
      * Gets the name of the collection to store tenant information in.
      *
      * @return The name.

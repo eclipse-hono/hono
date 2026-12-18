@@ -39,6 +39,13 @@ public interface MongoDbBasedCredentialsConfigOptions {
     int cacheMaxAge();
 
     /**
+     * Gets the name of the database to store credentials in.
+     *
+     * @return The name.
+     */
+    String databaseName();
+
+    /**
      * Gets the name of the collection to store credentials in.
      *
      * @return The name.

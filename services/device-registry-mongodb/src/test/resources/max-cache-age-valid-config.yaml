@@ -2,9 +2,12 @@ hono:
   credentials:
     svc:
       cacheMaxAge: 0
+      databaseName: hono
   registry:
     svc:
       cacheMaxAge: 100
+      databaseName: hono
   tenant:
     svc:
       cacheMaxAge: 160
+      databaseName: hono
