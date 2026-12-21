@@ -14,8 +14,8 @@ package org.eclipse.hono.service.tracing;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -28,13 +28,10 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.sdk.autoconfigure.spi.ConfigProperties;
 import io.opentelemetry.sdk.extension.trace.jaeger.sampler.JaegerRemoteSamplerProvider;
-import io.opentelemetry.sdk.resources.Resource;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
-import io.opentelemetry.semconv.ResourceAttributes;
-import io.quarkus.opentelemetry.runtime.config.build.SamplerType;
+import io.quarkus.opentelemetry.runtime.OpenTelemetryUtil;
 import io.quarkus.opentelemetry.runtime.config.runtime.OTelRuntimeConfig;
 import io.quarkus.opentelemetry.runtime.config.runtime.TracesRuntimeConfig;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -51,7 +48,9 @@ public final class SamplerProducer {
     static final String PROPERTY_OTEL_SERVICE_NAME = "otel.service.name";
     static final String PROPERTY_OTEL_TRACES_SAMPLER = "otel.traces.sampler";
     static final String PROPERTY_OTEL_TRACES_SAMPLER_ARG = "otel.traces.sampler.arg";
-    static final String PROPERTY_QUARKUS_APPLICATION_NAME = "quarkus.application.name";
+
+    static final String PROPERTY_QUARKUS_OTEL_TRACES_SAMPLER = "quarkus." + PROPERTY_OTEL_TRACES_SAMPLER;
+    static final String PROPERTY_QUARKUS_OTEL_TRACES_SAMPLER_ARG = "quarkus." + PROPERTY_OTEL_TRACES_SAMPLER_ARG;
 
     private static final Logger LOG = LoggerFactory.getLogger(SamplerProducer.class);
 
@@ -64,25 +63,25 @@ public final class SamplerProducer {
 
     private static final String INVALID_HTTP_REQUEST_SPAN_NAME = "/bad-request"; // see netty HttpRequestDecoder.createInvalidMessage()
 
-    private ConfigProperties otelConfig;
-    private String serviceName;
+    private final ConfigProperties otelConfig;
 
     static class OtelConfigProperties implements ConfigProperties {
 
         private final String otelServiceName;
-        private final String otelTracesSampler;
-        private final String otelTracesSamplerArg;
+        private final Optional<String> otelTracesSampler;
+        private final Optional<String> otelTracesSamplerArg;
 
         OtelConfigProperties(
                 final String serviceName,
-                final String tracesSampler,
-                final String tracesSamplerArg) {
+                final Optional<String> tracesSampler,
+                final Optional<String> tracesSamplerArg) {
             this.otelServiceName = serviceName;
             this.otelTracesSampler = tracesSampler;
             this.otelTracesSamplerArg = tracesSamplerArg;
-            LOG.debug("using OTEL configuration [{}: {}, {}: {}]",
-                    PROPERTY_OTEL_TRACES_SAMPLER, tracesSampler,
-                    PROPERTY_OTEL_TRACES_SAMPLER_ARG, tracesSamplerArg);
+            LOG.debug("using OTEL configuration [{}: {}, {}: {}, {}: {}]",
+                    PROPERTY_OTEL_SERVICE_NAME, serviceName,
+                    PROPERTY_OTEL_TRACES_SAMPLER, tracesSampler.orElse("N/A"),
+                    PROPERTY_OTEL_TRACES_SAMPLER_ARG, tracesSamplerArg.orElse("N/A"));
         }
 
 
@@ -92,7 +91,7 @@ public final class SamplerProducer {
             case PROPERTY_OTEL_SERVICE_NAME:
                 return otelServiceName;
             case PROPERTY_OTEL_TRACES_SAMPLER:
-                return otelTracesSampler;
+                return otelTracesSampler.orElse(null);
             default:
                 return null;
             }
@@ -102,19 +101,11 @@ public final class SamplerProducer {
         public Map<String, String> getMap(@Nonnull final String name) {
             switch (name) {
             case PROPERTY_OTEL_TRACES_SAMPLER_ARG:
-                return Optional.ofNullable(otelTracesSamplerArg)
-                        .map(s -> {
-                            final HashMap<String, String> map = new HashMap<>();
-                            final var kvPairs = s.split(",", -1);
-                            for (String kv : kvPairs) {
-                                final int idx = kv.indexOf("=");
-                                if (idx > 0 && kv.length() > idx) {
-                                    map.put(kv.substring(0, idx), kv.substring(idx + 1));
-                                }
-                            }
-                            return map;
-                        })
-                        .orElseGet(HashMap::new);
+                return otelTracesSamplerArg
+                        .map(s -> s.split(",", -1))
+                        .map(keyValueList -> Arrays.asList(keyValueList))
+                        .map(keyValueList -> OpenTelemetryUtil.convertKeyValueListToMap(keyValueList))
+                        .orElseGet(Map::of);
             default:
                 return Map.of();
             }
@@ -151,42 +142,48 @@ public final class SamplerProducer {
         }
     }
 
+    /**
+     * Creates a new SamplerProducer based on OTEL configuration.
+     *
+     * This constructor is used to create OpenTelemetry SDK compatible configuration
+     * properties which can be used for creating the Jaeger Remote Sampler.
+     *
+     * This is necessary because the Quarkus OpenTelemetry extension does not support the Jaeger Remote Sampler
+     * provided by the OpenTelemetry SDK out of the box, so we cannot use the configuration properties provided by Quarkus.
+     * Sadly, this also means that we cannot use the OTEL configuration objects created by Quarkus' OpenTelemetry extension
+     * for creating the Sampler because even if the "jaeger_remote" sampler name would be set using the "otel.traces.sampler" proeprty,
+     * Quarkus would filter it out and replace it with the "always_on" sampler by default.
+     *
+     * Another reason for creating the Sampler manually here using our own configuration properties is that we want to drop spans
+     * for certain event bus message prefixes and for invalid HTTP requests, which is not possible using only the functionality provided
+     * by the Quarkus OpenTelemetry extension.
+     *
+     * @param otelTracesSampler The value of the standard OTEL sampler configuration property.
+     * @param quarkusOtelTracesSampler The value of the Quarkus specific OTEL sampler configuration property.
+     *              This value is considered only if the standard OTEL sampler configuration property is not set.
+     * @param otelTracesSamplerArg The value of the standard OTEL sampler argument configuration property.
+     * @param quarkusOtelTracesSamplerArg The value of the Quarkus specific OTEL sampler argument configuration property.
+     *              This value is considered only if the standard OTEL sampler configuration property is not set.
+     * @param otelRuntimeConfig The OTEL configuration created by Quarkus' OpenTelemetry extension. We can safely take
+     *              the service name value from this configuration because we have configured Quarkus to prefer
+     *              the standard OTEL properties over the Quarkus specific ones in the default Quarkus application properties
+     *              defined in Hono's bom/pom.xml file.
+     */
     @Inject
     SamplerProducer(
-            @ConfigProperty(name = PROPERTY_OTEL_SERVICE_NAME)
-            final Optional<String> otelServiceName,
             @ConfigProperty(name = PROPERTY_OTEL_TRACES_SAMPLER)
             final Optional<String> otelTracesSampler,
+            @ConfigProperty(name = PROPERTY_QUARKUS_OTEL_TRACES_SAMPLER)
+            final Optional<String> quarkusOtelTracesSampler,
             @ConfigProperty(name = PROPERTY_OTEL_TRACES_SAMPLER_ARG)
             final Optional<String> otelTracesSamplerArg,
-            @ConfigProperty(name = PROPERTY_QUARKUS_APPLICATION_NAME)
-            final String quarkusApplicationName) {
-        this.serviceName = otelServiceName.orElse(quarkusApplicationName);
+            @ConfigProperty(name = PROPERTY_QUARKUS_OTEL_TRACES_SAMPLER_ARG)
+            final Optional<String> quarkusOtelTracesSamplerArg,
+            final OTelRuntimeConfig otelRuntimeConfig) {
         this.otelConfig = new OtelConfigProperties(
-                otelServiceName.orElse(null),
-                otelTracesSampler.orElse(null),
-                otelTracesSamplerArg.orElse(null));
-    }
-
-    /**
-     * Creates additional properties to be included in tracing information that is being reported to a Collector.
-     * <p>
-     * In particular, the properties include the <em>service.name</em> and <em>service.namespace</em> of the
-     * reporting component.
-     *
-     * @return The additional properties.
-     */
-    @Singleton
-    @Produces
-    Resource resource() {
-
-        final var attributes = Attributes.of(
-                ResourceAttributes.SERVICE_NAME, serviceName,
-                ResourceAttributes.SERVICE_NAMESPACE, "org.eclipse.hono");
-        if (LOG.isDebugEnabled()) {
-            LOG.debug("using OTEL resources: {}", attributes);
-        }
-        return Resource.create(attributes);
+                otelRuntimeConfig.serviceName().orElse("hono-service"),
+                otelTracesSampler.or(() -> quarkusOtelTracesSampler),
+                otelTracesSamplerArg.or(() -> quarkusOtelTracesSamplerArg));
     }
 
     /**
@@ -198,10 +195,9 @@ public final class SamplerProducer {
     @Singleton
     @Produces
     Sampler sampler(final OTelRuntimeConfig otelRuntimeConfig) {
-        final String samplerName = Optional.ofNullable(otelConfig.getString(PROPERTY_OTEL_TRACES_SAMPLER))
-                .orElse(SamplerType.ALWAYS_ON.getValue());
+        final String samplerName = otelConfig.getString(PROPERTY_OTEL_TRACES_SAMPLER);
 
-        Sampler sampler = getBaseSampler(samplerName, otelRuntimeConfig.traces());
+        Sampler sampler = getBaseSampler(samplerName, otelRuntimeConfig);
         sampler = Sampler.parentBased(sampler);
         if (LOG.isInfoEnabled()) {
             LOG.info("using OpenTelemetry Sampler [{}]", sampler.toString());
@@ -215,7 +211,7 @@ public final class SamplerProducer {
         return new DropBySpanNamePrefixSampler(sampler, prefixesOfSpansToDrop);
     }
 
-    private Sampler getBaseSampler(final String samplerName, final TracesRuntimeConfig tracesRuntimeConfig) {
+    private Sampler getBaseSampler(final String samplerName, final OTelRuntimeConfig otelRuntimeConfig) {
         switch (samplerName) {
         // see https://opentelemetry.io/docs/reference/specification/sdk-environment-variables/
         case "jaeger_remote", "parentbased_jaeger_remote":
@@ -225,10 +221,10 @@ public final class SamplerProducer {
         case "always_off", "parentbased_always_off", "off":
             return Sampler.alwaysOff();
         case "traceidratio", "parentbased_traceidratio", "ratio":
-            return traceIdRatioBasedSampler(tracesRuntimeConfig);
+            return traceIdRatioBasedSampler(otelRuntimeConfig.traces());
         // also support rate-limiting sampler directly, i.e. without using Jaeger remote sampler
         case "rate_limiting", "parentbased_rate_limiting", "rate-limiting":
-            return rateLimitingSampler();
+            return rateLimitingSampler(otelRuntimeConfig.traces());
         default:
             LOG.warn("unsupported sampler type [{}], falling back to always_on sampler", samplerName);
             return Sampler.alwaysOn();
@@ -240,8 +236,7 @@ public final class SamplerProducer {
     }
 
     private Sampler traceIdRatioBasedSampler(final TracesRuntimeConfig tracesRuntimeConfig) {
-        final Optional<Double> samplerArg = Optional.ofNullable(otelConfig.getString(PROPERTY_OTEL_TRACES_SAMPLER_ARG))
-                .or(() -> tracesRuntimeConfig.samplerArg())
+        final Optional<Double> samplerArg = tracesRuntimeConfig.samplerArg()
                 .map(s -> {
                     try {
                         return Double.parseDouble(s);
@@ -254,8 +249,8 @@ public final class SamplerProducer {
         return Sampler.traceIdRatioBased(samplerArg.orElse(1.0d));
     }
 
-    private RateLimitingSampler rateLimitingSampler() {
-        final int tracesPerSecond = Optional.ofNullable(otelConfig.getString(PROPERTY_OTEL_TRACES_SAMPLER_ARG))
+    private RateLimitingSampler rateLimitingSampler(final TracesRuntimeConfig tracesRuntimeConfig) {
+        final int tracesPerSecond = tracesRuntimeConfig.samplerArg()
                 .map(s -> {
                     try {
                         return Integer.parseInt(s);

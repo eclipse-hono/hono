@@ -48,7 +48,7 @@
     <opentracing.version>0.33.0</opentracing.version>
     <postgresql-image.name>docker.io/library/postgres:14-alpine</postgresql-image.name>
     <qpid-jms.version>1.16.0</qpid-jms.version>
-    <quarkus.platform.version>3.27.6.1</quarkus.platform.version>
+    <quarkus.platform.version>3.30.8</quarkus.platform.version>
     <redis-image.name>docker.io/library/redis:8.10-alpine</redis-image.name>
     <slf4j.version>2.0.18</slf4j.version>
     <spring-security-crypto.version>6.5.10</spring-security-crypto.version>
@@ -80,6 +80,10 @@ quarkus.micrometer.binder.kafka.enabled=false
 quarkus.micrometer.binder.system=true
 quarkus.micrometer.binder.vertx.enabled=true
 quarkus.micrometer.export.prometheus.path=/prometheus
+# make sure that the OpenTelemetry extension prefers standard "otel." configuration properties
+# over Quarkus specific ones ("quarkus.otel.")
+quarkus.otel.mp.compatibility=true
+quarkus.otel.resource.attributes=service.namespace=org.eclipse.hono
 quarkus.smallrye-health.root-path=${health.check.root-path}
 quarkus.smallrye-health.liveness-path=${health.check.liveness-path}
 quarkus.smallrye-health.readiness-path=${health.check.readiness-path}
