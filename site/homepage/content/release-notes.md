@@ -7,6 +7,9 @@ description = "Information about changes in recent Hono releases. Includes new f
 
 ### Fixes & Enhancements
 
+* The MongoDB based Device Registry now supports MongoDB versions 8.3 and 9.0 in addition to version 7.0.
+  However, due to an incompatibility with some Linux kernel versions, MongoDB 8.3 and 9.0 may not be able to
+  run on some current Linux distributions. Please refer to https://jira.mongodb.org/browse/SERVER-121912 for details.
 * The JDBC based Device Registry did not properly consider the TTL (`max-cache-age`) values configured for entities returned
   by the registry's service APIs. This has been fixed so that the semantics of the properties are now aligned with the
   corresponding properties of the MongoDB based registry. The management HTTP API endpoints of both the JDBC and MongoDB based
@@ -16,8 +19,16 @@ description = "Information about changes in recent Hono releases. Includes new f
 
 ### Breaking Configuration Changes
 
+* The underlying implementation of the connection pool to the MongoDB instance used by the MongoDB based Device Registry
+  has been changed in order to support MongoDB versions > 7.0.
+  As part of this activity, the names of the configuration properties for configuring the connection pool have also changed.
+  Please refer to the MongoDB Device Registry Admin Guide for details.
 * The JDBC based Device Registry's (erroneous) `hono.tenant.svc.tenant-ttl` configuration property has been fixed to
   match the name documented in the Admin Guide (`hono.tenant.svc.tenantTtl`).
+
+### Deprecations
+
+* Support for Mongo DB 6.0 has been removed from the MongoDB based Device Registry.
 
 ## 2.7.0
 

@@ -38,6 +38,13 @@ public interface MongoDbBasedRegistrationConfigOptions {
     int cacheMaxAge();
 
     /**
+     * Gets the name of the database to store device registration information in.
+     *
+     * @return The name.
+     */
+    String databaseName();
+
+    /**
      * Gets the name of the collection to store device registration information in.
      *
      * @return The name.
