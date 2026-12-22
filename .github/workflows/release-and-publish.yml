@@ -123,7 +123,7 @@ jobs:
         maven-version: 3.9.11
 
     - name: Install UPX
-      uses: crazy-max/ghaction-upx@c83f378efc804f828e988debb88ed6116feb2368 # v4.0.0
+      uses: crazy-max/ghaction-upx@835d1b5f38e9e1d41855ba83b41b81f380a53642 # v4.1.0
       with:
         version: latest
         install-only: true
