@@ -41,6 +41,10 @@
           <groupId>commons-logging</groupId>
           <artifactId>commons-logging</artifactId>
         </exclusion>
+        <exclusion>
+          <groupId>io.opentelemetry</groupId>
+          <artifactId>opentelemetry-semconv</artifactId>
+        </exclusion>
       </exclusions>
     </dependency>
   </dependencies>

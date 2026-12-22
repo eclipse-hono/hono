@@ -16,6 +16,8 @@ package org.eclipse.hono.service.tracing;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import java.util.Optional;
+
 import org.junit.jupiter.api.Test;
 
 
@@ -29,8 +31,8 @@ class SamplerProducerTest {
     void testParsingOfOtelConfig() {
         final var config = new SamplerProducer.OtelConfigProperties(
                 "test_service",
-                "jaeger_remote",
-                "endpoint=http://localhost:1717,foo=bar");
+                Optional.of("jaeger_remote"),
+                Optional.of("endpoint=http://localhost:1717,foo=bar"));
         assertThat(config.getString(SamplerProducer.PROPERTY_OTEL_SERVICE_NAME)).isEqualTo("test_service");
         assertThat(config.getString(SamplerProducer.PROPERTY_OTEL_TRACES_SAMPLER)).isEqualTo("jaeger_remote");
         final var args = config.getMap(SamplerProducer.PROPERTY_OTEL_TRACES_SAMPLER_ARG);
