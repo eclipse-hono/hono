@@ -39,7 +39,7 @@
     <jaeger.image.name>cr.jaegertracing.io/jaegertracing/jaeger:2.20.0</jaeger.image.name>
     <java-base-image.name>docker.io/library/eclipse-temurin:21-jre-ubi9-minimal</java-base-image.name>
     <jjwt.version>0.13.0</jjwt.version>
-    <kafka-clients.version>3.9.2</kafka-clients.version>
+    <kafka-clients.version>4.2.2</kafka-clients.version>
     <kafka-image.name>docker.io/apache/kafka:4.3.1</kafka-image.name>
     <logback.version>1.5.34</logback.version>
     <mongodb-image.name>docker.io/library/mongo:7.0</mongodb-image.name>
