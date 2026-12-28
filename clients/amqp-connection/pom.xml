@@ -21,7 +21,7 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
     <artifactId>hono-client-amqp-connection</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Client AMQP Connection</name>
   <description>vertx-proton based implementation of an AMQP 1.0 connection to Hono service endpoints</description>
 

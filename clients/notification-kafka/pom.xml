@@ -20,7 +20,7 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
   <artifactId>hono-client-notification-kafka</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Notification Client (Kafka)</name>
   <description>Clients for sending and receiving Hono's notifications with Kafka</description>
 

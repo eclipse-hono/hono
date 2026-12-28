@@ -163,7 +163,7 @@
     <!-- default empty argLine for Maven Surefire plugin -->
     <argLine/>
     <!--
-      Surefire argLine for registering Mockito agent.
+      Default Surefire argLine for registering Mockito agent.
       This allows us to register the Mockito agent by default (see dependencyManagement section below),
       because almost all modules use Mockito for testing.
       Projects that do not use Mockito need to explicitly clear this property.
@@ -299,6 +299,7 @@
               <hono.skipDockerTests>${skipDockerTests}</hono.skipDockerTests>
               <!-- use Docker Client API 1.44 to make sure we can run testcontainers based tests with Docker 29 -->
               <api.version>1.44</api.version>
+              <maven.home>${maven.home}</maven.home>
             </systemPropertyVariables>
             <properties>
               <configurationParameters>

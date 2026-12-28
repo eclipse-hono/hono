@@ -21,8 +21,8 @@
     <relativePath>../parent</relativePath>
   </parent>
   <artifactId>hono-adapter-coap</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono CoAP Adapter</name>
-
   <description>A Quarkus based protocol adapter exposing Hono's Telemetry &amp; Event APIs via CoAP.</description>
 
   <dependencies>

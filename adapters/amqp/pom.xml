@@ -21,8 +21,8 @@
     <relativePath>../parent</relativePath>
   </parent>
   <artifactId>hono-adapter-amqp</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono AMQP Adapter</name>
-
   <description>A Quarkus based protocol adapter exposing Hono's Telemetry &amp; Event APIs via AMQP.</description>
 
   <dependencies>
@@ -42,7 +42,7 @@
     <!-- testing -->
     <dependency>
       <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-junit5</artifactId>
+      <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

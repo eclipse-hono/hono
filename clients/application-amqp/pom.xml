@@ -20,9 +20,10 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
   <artifactId>hono-client-application-amqp</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Client for Business Applications (AMQP)</name>
   <description>Clients for Hono's northbound AMQP-based APIs for implementing business applications</description>
+
   <dependencies>
     <dependency>
       <groupId>org.eclipse.hono</groupId>

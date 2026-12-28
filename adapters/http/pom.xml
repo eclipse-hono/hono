@@ -21,8 +21,8 @@
     <relativePath>../parent</relativePath>
   </parent>
   <artifactId>hono-adapter-http</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono HTTP Adapter</name>
-
   <description>A Quarkus based protocol adapter exposing Hono's Telemetry &amp; Event APIs via HTTP.</description>
 
   <dependencies>

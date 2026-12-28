@@ -19,7 +19,6 @@ import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 
 import org.eclipse.hono.test.ConfigMappingSupport;
-import org.junit.Assert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -99,7 +98,7 @@ class QuarkusConfigMappingTest {
 
         Assertions.assertAll(
             () -> {
-                final var exception = Assert.assertThrows(AssertionError.class, () ->
+                final var exception = Assertions.assertThrows(AssertionError.class, () ->
                     ConfigMappingSupport.getConfigMapping(
                             MongoDbBasedCredentialsConfigOptions.class,
                             this.getClass().getResource("/max-cache-age-invalid-config.yaml")));
@@ -107,14 +106,14 @@ class QuarkusConfigMappingTest {
 
             },
             () -> {
-                final var exception = Assert.assertThrows(AssertionError.class, () ->
+                final var exception = Assertions.assertThrows(AssertionError.class, () ->
                     ConfigMappingSupport.getConfigMapping(
                             MongoDbBasedRegistrationConfigOptions.class,
                             this.getClass().getResource("/max-cache-age-invalid-config.yaml")));
                 assertThat(exception).hasCauseThat().isInstanceOf(ConfigValidationException.class);
             },
             () -> {
-                final var exception = Assert.assertThrows(AssertionError.class, () ->
+                final var exception = Assertions.assertThrows(AssertionError.class, () ->
                     ConfigMappingSupport.getConfigMapping(
                             MongoDbBasedTenantsConfigOptions.class,
                             this.getClass().getResource("/max-cache-age-invalid-config.yaml")));

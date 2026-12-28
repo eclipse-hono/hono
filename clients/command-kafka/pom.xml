@@ -20,9 +20,10 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
   <artifactId>hono-client-command-kafka</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Client for Command &amp; Control (Kafka)</name>
   <description>An Kafka based implementation of the client for Hono's south bound Command and Control API</description>
+
   <dependencies>
     <dependency>
       <groupId>org.eclipse.hono</groupId>

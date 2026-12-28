@@ -20,7 +20,7 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
   <artifactId>hono-client-notification</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Notification Client</name>
   <description>Clients for Hono's notifications</description>
 

@@ -21,8 +21,8 @@
     <relativePath>../../bom</relativePath>
   </parent>
   <modelVersion>4.0.0</modelVersion>
-
   <artifactId>hono-service-base-jdbc</artifactId>
+  <packaging>jar</packaging>
   <name>Base classes for JDBC services</name>
   <description>Base classes for working with JDBC</description>
 
@@ -103,7 +103,7 @@
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-junit5</artifactId>
+      <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>

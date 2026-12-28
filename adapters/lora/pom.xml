@@ -21,8 +21,8 @@
     <relativePath>../parent</relativePath>
   </parent>
   <artifactId>hono-adapter-lora</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono Lora Adapter</name>
-
   <description>A Quarkus based protocol adapter for connecting LoRa Backend Services like Kerlink or TTN.</description>
 
   <dependencies>
@@ -59,7 +59,7 @@
     <!-- testing -->
     <dependency>
       <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-junit5</artifactId>
+      <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
