@@ -24,7 +24,7 @@ permissions:
 jobs:
   perform-sonar-scan:
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: "Perform Sonar scan"
     steps:
     - name: Check out code

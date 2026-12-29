@@ -12,9 +12,13 @@
  *******************************************************************************/
 package org.eclipse.hono.deviceregistry.mongodb.config;
 
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
+
 /**
  * Configuration properties for Hono's tenant service and management APIs.
  */
+@Singleton
 public final class MongoDbBasedTenantsConfigProperties extends AbstractMongoDbBasedRegistryConfigProperties {
 
     /**
@@ -35,8 +39,10 @@ public final class MongoDbBasedTenantsConfigProperties extends AbstractMongoDbBa
      * @param options The options.
      * @throws NullPointerException if options are {@code null}.
      */
+    @Inject
     public MongoDbBasedTenantsConfigProperties(final MongoDbBasedTenantsConfigOptions options) {
         super(options.cacheMaxAge());
+        this.setDatabaseName(options.databaseName());
         this.setCollectionName(options.collectionName());
     }
 
@@ -44,5 +50,4 @@ public final class MongoDbBasedTenantsConfigProperties extends AbstractMongoDbBa
     protected String getDefaultCollectionName() {
         return DEFAULT_TENANTS_COLLECTION_NAME;
     }
-
 }

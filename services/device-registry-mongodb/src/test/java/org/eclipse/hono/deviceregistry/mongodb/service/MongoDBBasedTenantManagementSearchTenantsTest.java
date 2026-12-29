@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2020, 2022 Contributors to the Eclipse Foundation
+ * Copyright (c) 2020 Contributors to the Eclipse Foundation
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information regarding copyright ownership.
@@ -18,17 +18,17 @@ import org.eclipse.hono.deviceregistry.mongodb.config.MongoDbBasedTenantsConfigP
 import org.eclipse.hono.deviceregistry.mongodb.model.MongoDbBasedTenantDao;
 import org.eclipse.hono.service.management.tenant.AbstractTenantManagementSearchTenantsTest;
 import org.eclipse.hono.service.management.tenant.TenantManagementService;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestInfo;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.parallel.Execution;
+import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.vertx.core.Promise;
 import io.vertx.core.Vertx;
 import io.vertx.junit5.Timeout;
 import io.vertx.junit5.VertxExtension;
@@ -40,24 +40,24 @@ import io.vertx.junit5.VertxTestContext;
 @ExtendWith(VertxExtension.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @Timeout(value = 10, timeUnit = TimeUnit.SECONDS)
+@Execution(ExecutionMode.SAME_THREAD)
 public class MongoDBBasedTenantManagementSearchTenantsTest implements AbstractTenantManagementSearchTenantsTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(MongoDBBasedTenantManagementSearchTenantsTest.class);
+    private static final MongoDbBasedTenantsConfigProperties config = new MongoDbBasedTenantsConfigProperties();
 
-    private final MongoDbBasedTenantsConfigProperties config = new MongoDbBasedTenantsConfigProperties();
-    private MongoDbBasedTenantManagementService tenantManagementService;
-    private MongoDbBasedTenantDao dao;
-    private Vertx vertx;
+    private static MongoDbBasedTenantManagementService tenantManagementService;
+    private static MongoDbBasedTenantDao dao;
 
     /**
      * Starts up the service.
      *
      * @param testContext The test context to use for running asynchronous tests.
+     * @param vertx The Vert.x instance to use for asynchronous operations.
      */
     @BeforeAll
-    public void setup(final VertxTestContext testContext) {
-        vertx = Vertx.vertx();
-        dao = MongoDbTestUtils.getTenantDao(vertx, "hono-search-tenants-test");
+    public void setup(final VertxTestContext testContext, final Vertx vertx) {
+        dao = MongoDbTestUtils.getTenantDao(vertx);
         tenantManagementService = new MongoDbBasedTenantManagementService(vertx, dao, config);
         dao.createIndices().onComplete(testContext.succeedingThenComplete());
     }
@@ -84,27 +84,8 @@ public class MongoDBBasedTenantManagementSearchTenantsTest implements AbstractTe
         dao.deleteAllFromCollection().onComplete(testContext.succeedingThenComplete());
     }
 
-    /**
-     * Releases the connection to the Mongo DB.
-     *
-     * @param testContext The test context to use for running asynchronous tests.
-     */
-    @AfterAll
-    public void closeDao(final VertxTestContext testContext) {
-        final Promise<Void> daoCloseHandler = Promise.promise();
-        dao.close(daoCloseHandler);
-
-        daoCloseHandler.future()
-            .compose(ok -> {
-                final Promise<Void> vertxCloseHandler = Promise.promise();
-                vertx.close(vertxCloseHandler);
-                return vertxCloseHandler.future();
-            })
-            .onComplete(testContext.succeedingThenComplete());
-    }
-
     @Override
     public TenantManagementService getTenantManagementService() {
-        return this.tenantManagementService;
+        return tenantManagementService;
     }
 }

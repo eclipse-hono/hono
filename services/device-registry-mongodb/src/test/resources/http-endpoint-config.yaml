@@ -3,4 +3,5 @@ hono:
     http:
       maxPayloadSize: 4096
       auth:
+        databaseName: "test-db"
         collectionName: "user-accounts"

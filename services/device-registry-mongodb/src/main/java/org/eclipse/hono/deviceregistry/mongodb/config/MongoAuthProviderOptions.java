@@ -26,11 +26,18 @@ import io.vertx.ext.auth.mongo.MongoAuthentication;
 public interface MongoAuthProviderOptions {
 
     /**
+     * Gets the name of the Mongo DB database that contains the user accounts.
+     *
+     * @return The database name.
+     */
+    String databaseName();
+
+    /**
      * Gets the name of the Mongo DB collection that contains the user accounts.
      * <p>
      * The default value of this property is {@value MongoAuthentication#DEFAULT_COLLECTION_NAME}.
      *
-     * @return The collection name or {@code null} if the provider should use the default value.
+     * @return The collection name.
      */
     @WithDefault(MongoAuthentication.DEFAULT_COLLECTION_NAME)
     String collectionName();
@@ -76,7 +83,7 @@ public interface MongoAuthProviderOptions {
      * <p>
      * The default value of this property is {@value MongoAuthentication#DEFAULT_USERNAME_FIELD}.
      *
-     * @return The field name or {@code null} if the provider should use the default value.
+     * @return The field name.
      */
     @WithDefault(MongoAuthentication.DEFAULT_USERNAME_FIELD)
     String usernameField();
@@ -86,7 +93,7 @@ public interface MongoAuthProviderOptions {
      * <p>
      * The default value of this property is {@value MongoAuthentication#DEFAULT_PASSWORD_FIELD}.
      *
-     * @return The field name or {@code null} if the provider should use the default value.
+     * @return The field name.
      */
     @WithDefault(MongoAuthentication.DEFAULT_PASSWORD_FIELD)
     String passwordField();

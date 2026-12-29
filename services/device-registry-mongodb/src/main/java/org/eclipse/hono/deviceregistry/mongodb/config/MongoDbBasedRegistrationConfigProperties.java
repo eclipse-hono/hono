@@ -17,9 +17,13 @@ import java.util.regex.Pattern;
 
 import org.eclipse.hono.util.RegistryManagementConstants;
 
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
+
 /**
  * Configuration properties for Hono's device registration and management APIs.
  */
+@Singleton
 public final class MongoDbBasedRegistrationConfigProperties extends AbstractMongoDbBasedRegistryConfigProperties {
 
     /**
@@ -38,7 +42,7 @@ public final class MongoDbBasedRegistrationConfigProperties extends AbstractMong
      * Creates default properties.
      */
     public MongoDbBasedRegistrationConfigProperties() {
-        // do nothing
+        super();
     }
 
     /**
@@ -47,8 +51,10 @@ public final class MongoDbBasedRegistrationConfigProperties extends AbstractMong
      * @param options The options.
      * @throws NullPointerException if options are {@code null}.
      */
+    @Inject
     public MongoDbBasedRegistrationConfigProperties(final MongoDbBasedRegistrationConfigOptions options) {
         super(options.cacheMaxAge());
+        this.setDatabaseName(options.databaseName());
         this.setCollectionName(options.collectionName());
         this.setMaxDevicesPerTenant(options.maxDevicesPerTenant());
         options.usernamePattern().ifPresent(this::setUsernamePattern);
