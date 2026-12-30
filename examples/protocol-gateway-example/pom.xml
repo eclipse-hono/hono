@@ -23,7 +23,7 @@
   </parent>
 
   <artifactId>protocol-gateway</artifactId>
-
+  <packaging>quarkus</packaging>
   <name>Hono Protocol Gateway example</name>
   <description>
       A Quarkus based, simple example to illustrate how a protocol gateway could be implemented using Hono client

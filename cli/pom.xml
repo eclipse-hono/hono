@@ -24,6 +24,7 @@
   </parent>
 
   <artifactId>hono-cli</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono command-line interface</name>
   <description>Quarkus based Hono Command line Interface</description>
 
