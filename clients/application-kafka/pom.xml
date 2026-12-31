@@ -20,9 +20,10 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
   <artifactId>hono-client-application-kafka</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Client for Business Applications (Kafka)</name>
   <description>Clients for Hono's northbound Kafka-based APIs for implementing business applications</description>
+
   <dependencies>
     <dependency>
       <groupId>org.eclipse.hono</groupId>

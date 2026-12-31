@@ -20,7 +20,7 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
   <artifactId>hono-client-kafka-common</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Client Kafka Common</name>
   <description>Classes required for implementing Kafka based Hono clients</description>
 

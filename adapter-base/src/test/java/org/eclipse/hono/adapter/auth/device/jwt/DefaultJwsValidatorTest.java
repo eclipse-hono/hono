@@ -33,6 +33,7 @@ import org.eclipse.hono.client.ServiceInvocationException;
 import org.eclipse.hono.util.CredentialsConstants;
 import org.eclipse.hono.util.CredentialsObject;
 import org.eclipse.hono.util.RegistryManagementConstants;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -112,7 +113,7 @@ class DefaultJwsValidatorTest {
                     ctx.completeNow();
                 }));
         } else {
-            org.junit.Assert.fail("not a signature algorithm");
+            Assertions.fail("not a signature algorithm");
         }
 
     }

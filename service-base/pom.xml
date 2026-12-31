@@ -1,13 +1,13 @@
 <!--
     Copyright (c) 2016 Contributors to the Eclipse Foundation
-   
+
     See the NOTICE file(s) distributed with this work for additional
     information regarding copyright ownership.
-   
+
     This program and the accompanying materials are made available under the
     terms of the Eclipse Public License 2.0 which is available at
     http://www.eclipse.org/legal/epl-2.0
-   
+
     SPDX-License-Identifier: EPL-2.0
  -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -20,6 +20,7 @@
     <relativePath>../bom</relativePath>
   </parent>
   <artifactId>hono-service-base</artifactId>
+  <packaging>jar</packaging>
   <name>Hono Service base</name>
   <description>Base classes for implementing Hono services.</description>
 
@@ -158,7 +159,7 @@
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-junit5</artifactId>
+      <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -206,7 +207,7 @@
         <artifactId>maven-checkstyle-plugin</artifactId>
       </plugin>
       <plugin>
-        <!-- 
+        <!--
           Copy legal documents from "legal" module to "target/classes" folder
           so that we make sure to include legal docs in all modules.
          -->
@@ -240,7 +241,7 @@
         <artifactId>jacoco-maven-plugin</artifactId>
       </plugin>
       <plugin>
-        <groupId>io.quarkus</groupId>
+        <groupId>io.quarkus.platform</groupId>
         <artifactId>quarkus-maven-plugin</artifactId>
       </plugin>
     </plugins>

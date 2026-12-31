@@ -21,8 +21,8 @@
     <relativePath>../parent</relativePath>
   </parent>
   <artifactId>hono-adapter-sigfox</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono Sigfox Adapter</name>
-
   <description>A Quarkus based protocol adapter for connecting to the Sigfox backend.</description>
 
   <dependencies>

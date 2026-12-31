@@ -24,8 +24,8 @@
   </parent>
 
   <artifactId>hono-cli</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono command-line interface</name>
-
   <description>Quarkus based Hono Command line Interface</description>
 
   <properties>
@@ -151,7 +151,7 @@
         <artifactId>jandex-maven-plugin</artifactId>
       </plugin>
       <plugin>
-        <groupId>io.quarkus</groupId>
+        <groupId>io.quarkus.platform</groupId>
         <artifactId>quarkus-maven-plugin</artifactId>
       </plugin>
     </plugins>

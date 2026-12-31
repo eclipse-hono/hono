@@ -20,7 +20,7 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
   <artifactId>hono-client-notification-amqp</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Notification Client (AMQP)</name>
   <description>An AMQP 1.0 based implementation of the client for sending and receiving Hono's notifications</description>
 

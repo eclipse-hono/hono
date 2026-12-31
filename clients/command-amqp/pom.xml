@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     Copyright (c) 2020, 2022 Contributors to the Eclipse Foundation
-   
+
     See the NOTICE file(s) distributed with this work for additional
     information regarding copyright ownership.
-   
+
     This program and the accompanying materials are made available under the
     terms of the Eclipse Public License 2.0 which is available at
     http://www.eclipse.org/legal/epl-2.0
-   
+
     SPDX-License-Identifier: EPL-2.0
  -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -20,9 +20,10 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
   <artifactId>hono-client-command-amqp</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Client for Command &amp; Control (AMQP)</name>
   <description>An AMQP 1.0 based implementation of the client for Hono's south bound Command and Control API</description>
+
   <dependencies>
     <dependency>
       <groupId>org.eclipse.hono</groupId>

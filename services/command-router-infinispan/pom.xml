@@ -21,6 +21,7 @@
     <relativePath>../parent</relativePath>
   </parent>
   <artifactId>hono-service-command-router-infinispan</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono Infinispan Command Router</name>
   <description>A Quarkus based implementation of Hono's Command Router API that is using Infinispan for storing data.</description>
 

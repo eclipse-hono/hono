@@ -48,7 +48,7 @@
     <opentracing.version>0.33.0</opentracing.version>
     <postgresql-image.name>docker.io/library/postgres:14-alpine</postgresql-image.name>
     <qpid-jms.version>1.16.0</qpid-jms.version>
-    <quarkus.platform.version>3.30.8</quarkus.platform.version>
+    <quarkus.platform.version>3.31.4</quarkus.platform.version>
     <redis-image.name>docker.io/library/redis:8.10-alpine</redis-image.name>
     <slf4j.version>2.0.18</slf4j.version>
     <spring-security-crypto.version>6.5.10</spring-security-crypto.version>
@@ -301,7 +301,7 @@ quarkus.vertx.max-event-loop-execute-time=${max.event-loop.execute-time:20000}
       </dependency>
       <dependency>
         <groupId>io.quarkus</groupId>
-        <artifactId>quarkus-junit5</artifactId>
+        <artifactId>quarkus-junit</artifactId>
         <version>${quarkus.platform.version}</version>
         <scope>test</scope>
         <exclusions>
@@ -688,16 +688,10 @@ quarkus.vertx.max-event-loop-execute-time=${max.event-loop.execute-time:20000}
     <pluginManagement>
       <plugins>
         <plugin>
-          <groupId>io.quarkus</groupId>
+          <groupId>io.quarkus.platform</groupId>
           <artifactId>quarkus-maven-plugin</artifactId>
           <version>${quarkus.platform.version}</version>
-          <executions>
-            <execution>
-              <goals>
-                <goal>build</goal>
-              </goals>
-            </execution>
-          </executions>
+          <extensions>true</extensions>
         </plugin>
       </plugins>
     </pluginManagement>

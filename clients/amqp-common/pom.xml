@@ -21,7 +21,7 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
     <artifactId>hono-client-amqp-common</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Client AMQP Common</name>
   <description>Classes required for implementing AMQP based Hono clients</description>
 

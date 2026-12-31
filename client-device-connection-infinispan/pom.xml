@@ -21,7 +21,7 @@
     <relativePath>../bom</relativePath>
   </parent>
   <artifactId>client-device-connection-infinispan</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hotrod Device Connection client</name>
   <description>A Hotrod based client for accessing device connection information in an Infinispan data grid.</description>
 

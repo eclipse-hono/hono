@@ -22,8 +22,8 @@
     <relativePath>../parent</relativePath>
   </parent>
   <artifactId>hono-adapter-mqtt</artifactId>
+  <packaging>quarkus</packaging>
   <name>Hono MQTT Adapter</name>
-
   <description>A Quarkus based protocol adapter exposing Hono's Telemetry &amp; Event APIs via MQTT.</description>
 
   <dependencies>

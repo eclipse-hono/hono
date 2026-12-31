@@ -21,7 +21,7 @@
     <version>2.8.0-SNAPSHOT</version>
   </parent>
     <artifactId>hono-client-device-amqp</artifactId>
-
+  <packaging>jar</packaging>
   <name>Hono Client Device AMQP</name>
   <description>Clients used by devices exchanging messages with a Hono AMQP protocol adapter.</description>
 
