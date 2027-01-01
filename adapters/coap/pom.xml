@@ -21,7 +21,7 @@
     <relativePath>../parent</relativePath>
   </parent>
   <artifactId>hono-adapter-coap</artifactId>
-  <packaging>quarkus</packaging>
+  <packaging>jar</packaging>
   <name>Hono CoAP Adapter</name>
   <description>A Quarkus based protocol adapter exposing Hono's Telemetry &amp; Event APIs via CoAP.</description>
 
@@ -76,6 +76,30 @@
       </plugins>
     </pluginManagement>
 
+    <plugins>
+      <!--
+        we use the standard "jar" packaging type and configure the
+        Quarkus Maven plugin for building and generating code.
+        We do this in order to also create and install the standard
+        JAR artifact alongside the Quarkus build, which we need for running
+        the CoAP integration tests.
+      -->
+      <plugin>
+        <groupId>io.quarkus.platform</groupId>
+        <artifactId>quarkus-maven-plugin</artifactId>
+        <extensions>true</extensions>
+        <executions>
+          <execution>
+            <goals>
+              <goal>build</goal>
+              <goal>generate-code</goal>
+              <goal>generate-code-tests</goal>
+              <goal>native-image-agent</goal>
+            </goals>
+          </execution>
+        </executions>
+       </plugin>
+    </plugins>
   </build>
 
   <profiles>
